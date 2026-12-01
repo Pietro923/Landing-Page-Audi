@@ -49,7 +49,7 @@ export default function NosotrosPage() {
     },
     {
       title: '15+ Años',
-      description: 'De experiencia en el mercado automotriz premium',
+      description: 'De experiencia vendiendo Audi en el norte',
       icon: TrendingUp
     },
   ];
@@ -76,10 +76,9 @@ export default function NosotrosPage() {
               <span className="eyebrow">
                 Sobre nosotros
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight tracking-tight">
               UB Motors
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed font-light">
@@ -108,7 +107,6 @@ export default function NosotrosPage() {
                 <span className="eyebrow">
                   Nuestra filosofía
                 </span>
-                <div className="h-px w-20 bg-[#BB0A30] mt-2" />
               </div>
               
               <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -136,8 +134,8 @@ export default function NosotrosPage() {
 
               <div className="mt-8 space-y-4">
                 <div className="flex gap-4 items-start">
-                  <div className="bg-[#BB0A30]/20 p-2 rounded-lg shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 p-2 rounded-lg shrink-0 mt-1">
+                    <CheckCircle2 className="w-5 h-5 text-gray-400" />
                   </div>
                   <div>
                     <p className="text-white  mb-1">Conocimiento y Satisfacción</p>
@@ -148,8 +146,8 @@ export default function NosotrosPage() {
                 </div>
 
                 <div className="flex gap-4 items-start">
-                  <div className="bg-[#BB0A30]/20 p-2 rounded-lg shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 p-2 rounded-lg shrink-0 mt-1">
+                    <CheckCircle2 className="w-5 h-5 text-gray-400" />
                   </div>
                   <div>
                     <p className="text-white  mb-1">Recursos de Excelencia</p>
@@ -160,8 +158,8 @@ export default function NosotrosPage() {
                 </div>
 
                 <div className="flex gap-4 items-start">
-                  <div className="bg-[#BB0A30]/20 p-2 rounded-lg shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 p-2 rounded-lg shrink-0 mt-1">
+                    <CheckCircle2 className="w-5 h-5 text-gray-400" />
                   </div>
                   <div>
                     <p className="text-white  mb-1">Atención Profesional</p>
@@ -172,8 +170,8 @@ export default function NosotrosPage() {
                 </div>
 
                 <div className="flex gap-4 items-start">
-                  <div className="bg-[#BB0A30]/20 p-2 rounded-lg shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 p-2 rounded-lg shrink-0 mt-1">
+                    <CheckCircle2 className="w-5 h-5 text-gray-400" />
                   </div>
                   <div>
                     <p className="text-white  mb-1">Mejora Continua</p>
@@ -198,7 +196,7 @@ export default function NosotrosPage() {
               {/* Card flotante con certificaciones */}
               <div className="absolute -bottom-1  bg-white text-[#101319] p-6 rounded-xl shadow-2xl max-w-xs">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-[#BB0A30] p-3 rounded-lg">
+                  <div className="bg-[#5c6878] p-3 rounded-lg">
                     <Award className="w-6 h-6 text-white" />
                   </div>
                   <div>
@@ -221,9 +219,9 @@ export default function NosotrosPage() {
           <div className="grid md:grid-cols-2 gap-8">
             
             {/* Misión */}
-            <div className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-10 rounded-2xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-500">
-              <div className="bg-[#BB0A30]/20 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-                <Target className="w-8 h-8 text-[#BB0A30]" />
+            <div className="bg-[#191d24] p-10 rounded-2xl border border-white/10 hover:border-white/30 transition-colors duration-200">
+              <div className="bg-[#5c6878]/20 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                <Target className="w-8 h-8 text-gray-400" />
               </div>
               
               <h2 className="text-3xl font-light mb-6 tracking-tight">Nuestra Misión</h2>
@@ -238,9 +236,9 @@ export default function NosotrosPage() {
             </div>
 
             {/* Visión */}
-            <div className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-10 rounded-2xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-500">
-              <div className="bg-[#BB0A30]/20 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-                <Eye className="w-8 h-8 text-[#BB0A30]" />
+            <div className="bg-[#191d24] p-10 rounded-2xl border border-white/10 hover:border-white/30 transition-colors duration-200">
+              <div className="bg-[#5c6878]/20 w-16 h-16 rounded-xl flex items-center justify-center mb-6">
+                <Eye className="w-8 h-8 text-gray-400" />
               </div>
               
               <h2 className="text-3xl font-light mb-6 tracking-tight">Nuestra Visión</h2>
@@ -266,7 +264,6 @@ export default function NosotrosPage() {
               <span className="eyebrow">
                 Nuestros pilares
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -283,13 +280,13 @@ export default function NosotrosPage() {
               return (
                 <div 
                   key={index}
-                  className="group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-[#BB0A30]/50 hover:bg-white/10 transition-all duration-500"
+                  className="group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-200"
                 >
-                  <div className="bg-[#BB0A30]/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#BB0A30] group-hover:scale-110 transition-all duration-300">
-                    <Icon className="w-7 h-7 text-[#BB0A30] group-hover:text-white transition-colors" />
+                  <div className="bg-[#5c6878]/20 w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#5c6878] transition-colors duration-300">
+                    <Icon className="w-7 h-7 text-gray-400 group-hover:text-white transition-colors" />
                   </div>
                   
-                  <h3 className="text-xl  mb-3 group-hover:text-[#BB0A30] transition-colors">
+                  <h3 className="text-xl  mb-3 group-hover:text-gray-400 transition-colors">
                     {valor.title}
                   </h3>
                   <p className="text-gray-400 leading-relaxed">
@@ -310,7 +307,6 @@ export default function NosotrosPage() {
               <span className="eyebrow">
                 Reconocimientos
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -324,10 +320,10 @@ export default function NosotrosPage() {
               return (
                 <div 
                   key={index}
-                  className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-8 rounded-2xl border border-white/10 text-center hover:border-[#BB0A30]/50 transition-all duration-500"
+                  className="bg-[#191d24] p-8 rounded-2xl border border-white/10 text-center hover:border-white/30 transition-colors duration-200"
                 >
-                  <div className="bg-[#BB0A30]/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Icon className="w-10 h-10 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Icon className="w-10 h-10 text-gray-400" />
                   </div>
                   <h3 className="text-2xl  mb-3">{cert.title}</h3>
                   <p className="text-gray-400">{cert.description}</p>
@@ -346,7 +342,6 @@ export default function NosotrosPage() {
               <span className="eyebrow">
                 Dónde encontrarnos
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -368,13 +363,13 @@ export default function NosotrosPage() {
                 src="/Concesionarios/centro/salon2.JPG"
                 alt="Tucumán Centro"
                 fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
+                className="object-cover transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <h3 className="text-2xl font-light mb-2">Tucumán Centro</h3>
                 <p className="text-gray-300 text-sm mb-4">Santiago del Estero 902</p>
-                <span className="inline-flex items-center gap-2 text-[#BB0A30] ">
+                <span className="inline-flex items-center gap-2 text-gray-400 ">
                   Ver concesionario
                   <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -392,13 +387,13 @@ export default function NosotrosPage() {
                 src="/Concesionarios/salta/exterior.jpg"
                 alt="Salta"
                 fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
+                className="object-cover transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <h3 className="text-2xl  mb-2">Salta</h3>
                 <p className="text-gray-300 text-sm mb-4">Av. Belgrano 1050</p>
-                <span className="inline-flex items-center gap-2 text-[#BB0A30] ">
+                <span className="inline-flex items-center gap-2 text-gray-400 ">
                   Ver concesionario
                   <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />

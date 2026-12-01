@@ -81,10 +81,9 @@ export default function TrabajaConNosotrosPage() {
               <span className="eyebrow">
                 Oportunidades
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight tracking-tight">
               Trabajá con Nosotros
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
@@ -103,7 +102,6 @@ export default function TrabajaConNosotrosPage() {
                 <span className="eyebrow">
                   Sobre nosotros
                 </span>
-                <div className="h-px w-20 bg-white mt-2" />
               </div>
               <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">¿Por qué UB Motors?</h2>
               <div className="space-y-4 text-gray-300">
@@ -115,7 +113,7 @@ export default function TrabajaConNosotrosPage() {
               <h3 className="text-xl font-light mb-4">Beneficios</h3>
               <ul className="space-y-3 text-gray-300">
                 <li>✓ Capacitación oficial Audi</li>
-                <li>✓ Ambiente de trabajo premium</li>
+                <li>✓ Buen ambiente de trabajo</li>
                 <li>✓ Oportunidades de crecimiento</li>
                 <li>✓ Beneficios corporativos</li>
               </ul>
@@ -123,9 +121,9 @@ export default function TrabajaConNosotrosPage() {
           </div>
 
           {/* Formulario */}
-          <div className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-8 md:p-10 rounded-2xl border border-white/10">
+          <div className="bg-[#191d24] p-8 md:p-10 rounded-2xl border border-white/10">
             <div className="flex items-center gap-4 mb-8">
-              <div className="bg-[#BB0A30] p-3 rounded-lg">
+              <div className="bg-[#5c6878] p-3 rounded-lg">
                 <Briefcase className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -133,7 +131,6 @@ export default function TrabajaConNosotrosPage() {
                   <span className="eyebrow">
                     Formulario
                   </span>
-                  <div className="h-px w-20 bg-white mt-2" />
                 </div>
                 <h2 className="text-3xl md:text-4xl font-light tracking-tight">Completá tu postulación</h2>
                 <p className="text-gray-400">Envianos tus datos y CV</p>
@@ -151,7 +148,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.nombre}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   />
                 </div>
                 <div>
@@ -162,7 +159,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.apellido}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   />
                 </div>
               </div>
@@ -177,7 +174,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   />
                 </div>
                 <div>
@@ -188,7 +185,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.telefono}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   />
                 </div>
               </div>
@@ -201,7 +198,7 @@ export default function TrabajaConNosotrosPage() {
                   value={formData.estudiosSecundarios}
                   onChange={handleChange}
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                 >
                   <option className="bg-black/90" value="">Seleccionar</option>
                   <option className="bg-black/90" value="completo">Completo</option>
@@ -220,7 +217,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.carrera}
                     onChange={handleChange}
                     placeholder="Ej: Ingeniería, Administración..."
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   />
                 </div>
                 <div>
@@ -229,7 +226,7 @@ export default function TrabajaConNosotrosPage() {
                     name="nivelEstudios"
                     value={formData.nivelEstudios}
                     onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   >
                     <option className="bg-black/90"value="">Seleccionar</option>
                     <option className="bg-black/90"value="terciario">Terciario</option>
@@ -250,7 +247,7 @@ export default function TrabajaConNosotrosPage() {
                   onChange={handleChange}
                   rows={4}
                   placeholder="Describí brevemente tu experiencia..."
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none resize-none"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none resize-none"
                 />
               </div>
 
@@ -263,7 +260,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.disponibilidad}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   >
                     <option className="bg-black/90"value="">Seleccionar</option>
                     <option className="bg-black/90"value="tiempo-completo">Tiempo completo</option>
@@ -279,7 +276,7 @@ export default function TrabajaConNosotrosPage() {
                     value={formData.sucursal}
                     onChange={handleChange}
                     required
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                   >
                     <option className="bg-black/90"value="">Seleccionar</option>
                     <option className="bg-black/90"value="tucuman-centro">Tucumán Centro</option>
@@ -297,7 +294,7 @@ export default function TrabajaConNosotrosPage() {
                   value={formData.area}
                   onChange={handleChange}
                   required
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] outline-none"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:border-white/40 focus:ring-1 focus:ring-white/30 outline-none"
                 >
                   <option className="bg-black/90"value="">Seleccionar</option>
                   <option className="bg-black/90"value="ventas">Ventas</option>
@@ -323,7 +320,7 @@ export default function TrabajaConNosotrosPage() {
                   />
                   <label
                     htmlFor="cv-upload"
-                    className="flex items-center justify-center gap-3 w-full bg-white/5 border-2 border-dashed border-white/20 rounded-lg px-4 py-8 cursor-pointer hover:bg-white/10 hover:border-[#BB0A30]/50 transition-all"
+                    className="flex items-center justify-center gap-3 w-full bg-white/5 border-2 border-dashed border-white/20 rounded-lg px-4 py-8 cursor-pointer hover:bg-white/10 hover:border-white/30 transition-colors"
                   >
                     <Upload className="w-6 h-6 text-gray-400" />
                     <span className="text-gray-400">
@@ -354,7 +351,7 @@ export default function TrabajaConNosotrosPage() {
 
               {submitStatus === 'success' && (
                 <div className="bg-green-500/10 border border-green-500/50 rounded-lg p-4 text-center">
-                  <p className="text-green-400 font-semibold">¡Postulación enviada con éxito!</p>
+                  <p className="text-green-400 font-medium">Postulación enviada</p>
                   <p className="text-gray-400 text-sm mt-1">Nos comunicaremos contigo pronto.</p>
                 </div>
               )}

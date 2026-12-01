@@ -11,7 +11,7 @@ const concesionarios = [
     provincia: 'Tucumán',
     telefono: '(381) 430-8200',
     email: 'ventas@ubmotors.com.ar',
-    horario: 'Lun a Vie: 8:00 - 17:30',
+    horario: 'Lun a vie: 8 a 13 y 14 a 18 h',
     imagen: '/Concesionarios/centro/salon2.JPG',
     url: '/concesionarios/tucuman/centro',
   },
@@ -23,7 +23,7 @@ const concesionarios = [
     provincia: 'Salta',
     telefono: '(387) 431-5000',
     email: 'salta@ubmotors.com.ar',
-    horario: 'Lun a Vie: 8:00 - 17:30',
+    horario: 'Lun a vie: 8 a 13 y 14 a 18 h',
     imagen: '/Concesionarios/salta/exterior.jpg',
     url: '/concesionarios/salta',
   },
@@ -35,7 +35,6 @@ export default function Concesionarios() {
       {/* Hero Section */}
       <section className="relative h-screen min-h-[600px] bg-[#101319]">
         <div className="absolute inset-0">
-          {/* RECOMENDACIÓN: Imagen del showroom principal de UB Motors con varios Audi en exposición, o vista exterior moderna del concesionario */}
           <Image
             src="/Concesionarios/centro/salon.JPG"
             alt="UB Motors - Concesionarios Audi en el Norte Argentino"
@@ -51,14 +50,13 @@ export default function Concesionarios() {
               <span className="eyebrow">
                 UB Motors
               </span>
-              <div className="h-px w-20 bg-white mt-2" />
             </div>
-            <h1 className="text-5xl md:text-7xl font-light text-white mb-6 tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light text-white mb-6 tracking-tight">
               Nuestros Concesionarios
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl font-light leading-relaxed">
               Red de concesionarios oficiales Audi en el Norte Argentino. 
-              Dos ubicaciones estratégicas en Tucumán y Salta para brindarte la mejor experiencia premium.
+              Dos sucursales, en Tucumán y en Salta, con venta, service y repuestos oficiales
             </p>
           </div>
         </div>
@@ -71,7 +69,6 @@ export default function Concesionarios() {
             <span className="eyebrow">
               Sobre nosotros
             </span>
-            <div className="h-px w-20 bg-white mt-2 mx-auto" />
           </div>
           <h2 className="text-4xl md:text-5xl font-light mb-8 tracking-tight">
             UB Motors - Tu Partner Audi
@@ -79,7 +76,7 @@ export default function Concesionarios() {
           <p className="text-gray-300 max-w-3xl mx-auto text-lg md:text-xl font-light leading-relaxed">
             Con más de 15 años de experiencia, somos el concesionario oficial Audi 
             en Tucumán y Salta. Dos ubicaciones estratégicas para brindarte el mejor 
-            servicio premium, asesoramiento experto y la gama completa de modelos Audi.
+            service oficial, asesoramiento y la gama completa de modelos Audi.
           </p>
         </div>
       </section>
@@ -101,18 +98,15 @@ export default function Concesionarios() {
               <Link
                 key={concesionario.id}
                 href={concesionario.url}
-                className="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-white/30 transition-all duration-500"
+                className="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-white/30 transition-colors duration-500"
               >
                 {/* Imagen */}
                 <div className="relative h-64 bg-black/20 overflow-hidden">
-                  {/* RECOMENDACIÓN DE IMÁGENES:
-                      - Tucumán Centro: Vista exterior del concesionario o showroom con Audi en exposición
-                      - Salta: Vista exterior con Audi y mención visual de Ducati */}
                   <Image
                     src={concesionario.imagen}
                     alt={concesionario.nombre}
                     fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                    className="object-cover transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                 </div>
@@ -156,19 +150,18 @@ export default function Concesionarios() {
               <span className="eyebrow">
                 Servicios
               </span>
-              <div className="h-px w-20 bg-white mt-2 mx-auto" />
             </div>
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
               Servicios en Todos Nuestros Concesionarios
             </h2>
             <p className="text-gray-400 text-lg font-light max-w-2xl mx-auto">
-              Experiencia premium en cada visita
+              Venta, service y repuestos en las dos sucursales
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-all duration-500">
-              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white group-hover:scale-110 transition-all duration-300">
+            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-500">
+              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-colors duration-300">
                 <svg className="w-8 h-8 group-hover:text-[#101319] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -179,8 +172,8 @@ export default function Concesionarios() {
               </p>
             </div>
 
-            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-all duration-500">
-              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white group-hover:scale-110 transition-all duration-300">
+            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-500">
+              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-colors duration-300">
                 <svg className="w-8 h-8 group-hover:text-[#101319] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -192,8 +185,8 @@ export default function Concesionarios() {
               </p>
             </div>
 
-            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-all duration-500">
-              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white group-hover:scale-110 transition-all duration-300">
+            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-500">
+              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-colors duration-300">
                 <svg className="w-8 h-8 group-hover:text-[#101319] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
@@ -204,8 +197,8 @@ export default function Concesionarios() {
               </p>
             </div>
 
-            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-all duration-500">
-              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white group-hover:scale-110 transition-all duration-300">
+            <div className="text-center group bg-white/5 p-8 rounded-2xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-500">
+              <div className="bg-white/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-colors duration-300">
                 <svg className="w-8 h-8 group-hover:text-[#101319] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -227,7 +220,6 @@ export default function Concesionarios() {
               <span className="eyebrow">
                 Ubicaciones
               </span>
-              <div className="h-px w-20 bg-white mt-2 mx-auto" />
             </div>
             <h2 className="text-4xl md:text-5xl font-light mb-4 tracking-tight">
               Encontranos en el Mapa

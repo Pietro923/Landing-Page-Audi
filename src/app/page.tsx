@@ -4,7 +4,7 @@ import ModelImage from '@/components/Modelos/ModelImage';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, MapPin } from 'lucide-react';
-import { formatUSD, getModelo, type Modelo } from '@/data/modelos';
+import { getModelo, type Modelo } from '@/data/modelos';
 
 const tiles = [
   { title: 'Todos los modelos', href: '/modelos', image: '/Home/Q8-home.avif' },
@@ -27,7 +27,6 @@ function Destacado({ modelo, titulo, texto, invertido }: { modelo: Modelo; titul
       </div>
       <div>
         <h2 className="mb-3 text-4xl font-light tracking-tight md:text-5xl">{titulo}</h2>
-        {modelo.precioDesde && <p className="mb-4 text-2xl">Desde {formatUSD(modelo.precioDesde)}</p>}
         <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-300">{texto}</p>
         <Link href={`/modelos/${modelo.slug}`} className="btn btn-primary">
           Ver modelo
@@ -73,7 +72,7 @@ export default function HomePage() {
                 alt={tile.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8 text-center">
@@ -141,7 +140,7 @@ export default function HomePage() {
         </video>
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
         <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col justify-end px-6 pb-24 text-white">
-          <h2 className="mb-3 text-5xl font-light tracking-tight md:text-7xl">Audi A3</h2>
+          <h2 className="mb-3 text-5xl font-light tracking-tight md:text-6xl">Audi A3</h2>
           <p className="mb-8 text-lg text-gray-200 md:text-xl">Sportback y Sedán, también en versiones S3 y RS 3</p>
           <div className="flex flex-wrap gap-3">
             <Link href="/modelos/a3" className="btn btn-primary">

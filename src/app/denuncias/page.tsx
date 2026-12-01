@@ -62,10 +62,9 @@ export default function DenunciasPage() {
               <span className="eyebrow">
                 Canal de denuncias
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight tracking-tight">
               Estamos a tu disposición
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
@@ -76,20 +75,20 @@ export default function DenunciasPage() {
       </section>
 
       {/* Advertencia importante */}
-      <section className="py-12 px-6 bg-[#BB0A30]/10 border-y border-[#BB0A30]/30">
+      <section className="py-12 px-6 bg-[#5c6878]/10 border-y border-white/30">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-start gap-4">
-            <div className="bg-[#BB0A30] p-3 rounded-lg shrink-0">
+            <div className="bg-[#5c6878] p-3 rounded-lg shrink-0">
               <AlertTriangle className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h2 className="text-2xl font-light mb-3 text-[#BB0A30]">Importante</h2>
+              <h2 className="text-2xl font-light mb-3 text-gray-400">Importante</h2>
               <p className="text-gray-300 leading-relaxed">
-                El canal de denuncias debe ser utilizado <span className="font-semibold text-white">exclusivamente 
+                El canal de denuncias debe ser utilizado <span className="font-medium text-white">exclusivamente 
                 para reportar incumplimientos de leyes o normativas internas</span>. Para casos de atención 
                 al cliente en relación a nuestros productos, servicios de mantenimiento o redes de 
                 concesionarios por favor utilizar los canales disponibles en nuestra sección de{' '}
-                <Link href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+                <Link href="/contacto" className="text-gray-400 hover:text-white font-medium underline">
                   contacto
                 </Link>.
               </p>
@@ -110,7 +109,6 @@ export default function DenunciasPage() {
                   <span className="eyebrow">
                     Información
                   </span>
-                  <div className="h-px w-20 bg-white mt-2" />
                 </div>
                 <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
                   Canal de Denuncias
@@ -125,7 +123,7 @@ export default function DenunciasPage() {
               <div className="space-y-4 mb-12">
                 <div className="bg-white/5 p-5 rounded-xl border border-white/10">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                     <div>
                       <h3 className="font-light text-lg mb-2">Violaciones de leyes o regulaciones</h3>
                       <p className="text-gray-400 text-sm">
@@ -137,9 +135,9 @@ export default function DenunciasPage() {
 
                 <div className="bg-white/5 p-5 rounded-xl border border-white/10">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-semibold mb-2">Conductas antiéticas</h3>
+                      <h3 className="font-medium mb-2">Conductas antiéticas</h3>
                       <p className="text-gray-400 text-sm">
                         Comportamientos que violen el código de ética empresarial
                       </p>
@@ -149,9 +147,9 @@ export default function DenunciasPage() {
 
                 <div className="bg-white/5 p-5 rounded-xl border border-white/10">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-semibold mb-2">Fraude o corrupción</h3>
+                      <h3 className="font-medium mb-2">Fraude o corrupción</h3>
                       <p className="text-gray-400 text-sm">
                         Actividades fraudulentas o actos de corrupción
                       </p>
@@ -161,9 +159,9 @@ export default function DenunciasPage() {
 
                 <div className="bg-white/5 p-5 rounded-xl border border-white/10">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-semibold mb-2">Acoso o discriminación</h3>
+                      <h3 className="font-medium mb-2">Acoso o discriminación</h3>
                       <p className="text-gray-400 text-sm">
                         Situaciones de hostigamiento o trato discriminatorio
                       </p>
@@ -173,9 +171,9 @@ export default function DenunciasPage() {
 
                 <div className="bg-white/5 p-5 rounded-xl border border-white/10">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-semibold mb-2">Riesgos de seguridad</h3>
+                      <h3 className="font-medium mb-2">Riesgos de seguridad</h3>
                       <p className="text-gray-400 text-sm">
                         Condiciones que pongan en peligro la seguridad laboral
                       </p>
@@ -185,19 +183,19 @@ export default function DenunciasPage() {
               </div>
 
               {/* Garantías */}
-              <div className="bg-linear-to-br from-[#BB0A30]/20 to-[#BB0A30]/5 p-6 rounded-xl border border-[#BB0A30]/30">
+              <div className="bg-white/[0.04] p-6 rounded-xl border border-white/30">
                 <h3 className="text-xl font-light mb-4">Garantías de confidencialidad</h3>
                 <ul className="space-y-2 text-gray-300">
                   <li className="flex items-start gap-2">
-                    <span className="text-[#BB0A30] mt-1">•</span>
+                    <span className="text-gray-400 mt-1">•</span>
                     <span>Todas las denuncias son tratadas con estricta confidencialidad</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#BB0A30] mt-1">•</span>
+                    <span className="text-gray-400 mt-1">•</span>
                     <span>No se tomarán represalias contra quienes realicen denuncias de buena fe</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#BB0A30] mt-1">•</span>
+                    <span className="text-gray-400 mt-1">•</span>
                     <span>Se investigará cada caso con imparcialidad y profesionalismo</span>
                   </li>
                 </ul>
@@ -206,13 +204,12 @@ export default function DenunciasPage() {
 
             {/* Formulario */}
             <div>
-              <div className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-8 md:p-10 rounded-2xl border border-white/10 sticky top-24">
+              <div className="bg-[#191d24] p-8 md:p-10 rounded-2xl border border-white/10 sticky top-24">
                 <div className="mb-8">
                   <div className="inline-block mb-4">
                   <span className="eyebrow">
                     Formulario
                   </span>
-                  <div className="h-px w-20 bg-white mt-2" />
                 </div>
                 <h2 className="text-3xl md:text-4xl font-light mb-3 tracking-tight">Completá el formulario</h2>
                   <p className="text-gray-400">
@@ -239,7 +236,7 @@ export default function DenunciasPage() {
                           onChange={handleChange}
                           required
                           placeholder="Tu nombre"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                         />
                       </div>
                     </div>
@@ -260,7 +257,7 @@ export default function DenunciasPage() {
                           onChange={handleChange}
                           required
                           placeholder="Tu apellido"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                         />
                       </div>
                     </div>
@@ -283,7 +280,7 @@ export default function DenunciasPage() {
                         onChange={handleChange}
                         required
                         placeholder="tu@email.com"
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                       />
                     </div>
                   </div>
@@ -305,7 +302,7 @@ export default function DenunciasPage() {
                         onChange={handleChange}
                         required
                         placeholder="Tu teléfono"
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                       />
                     </div>
                   </div>
@@ -327,7 +324,7 @@ export default function DenunciasPage() {
                         required
                         rows={6}
                         placeholder="Describí detalladamente la situación a denunciar..."
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none resize-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none resize-none"
                       />
                     </div>
                   </div>
@@ -354,8 +351,8 @@ export default function DenunciasPage() {
                   {/* Success Message */}
                   {submitStatus === 'success' && (
                     <div className="bg-green-500/10 border border-green-500/50 rounded-lg p-4 text-center">
-                      <p className="text-green-400 font-semibold">
-                        ¡Denuncia recibida!
+                      <p className="text-green-400 font-medium">
+                        Denuncia recibida
                       </p>
                       <p className="text-gray-400 text-sm mt-1">
                         Tu reporte será tratado con estricta confidencialidad.
@@ -379,11 +376,11 @@ export default function DenunciasPage() {
           <p className="text-gray-400 leading-relaxed">
             Si necesitás asistencia sobre productos, servicios o atención al cliente, 
             por favor visitá nuestra sección de{' '}
-            <Link href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+            <Link href="/contacto" className="text-gray-400 hover:text-white font-medium underline">
               contacto
             </Link>
             {' '}o{' '}
-            <Link href="/post-venta" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+            <Link href="/post-venta" className="text-gray-400 hover:text-white font-medium underline">
               post-venta
             </Link>
             .

@@ -17,7 +17,7 @@ export default function ModelImage({
   if (!modelo.imagen) {
     return (
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="select-none text-6xl font-normal tracking-tight text-white/15 md:text-7xl">
+        <span className="select-none text-6xl font-normal tracking-tight text-white/15 md:text-6xl">
           {modelo.nombre}
         </span>
       </div>

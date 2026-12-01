@@ -1,374 +1,343 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, MapPin, ChevronDown, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, ChevronRight, Clock, MapPin, Menu, X, Zap } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
 import ModelImage from "@/components/Modelos/ModelImage";
-import { MODELOS } from "@/data/modelos";
+import { CARROCERIAS, MODELOS, MOTORES, TOTAL_VERSIONES, type Carroceria, type Motor } from "@/data/modelos";
+import { HORARIO_CORTO, SUCURSALES } from "@/data/sucursales";
+
+const links = [
+  { title: "Nosotros", href: "/nosotros" },
+  { title: "Postventa", href: "/post-venta" },
+  { title: "Grupo Pueble", href: "/Grupo-Pueble" },
+  { title: "Contacto", href: "/contacto" },
+  { title: "Denuncias", href: "/denuncias" },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [modelsOpen, setModelsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Cerrar el menú de modelos al cambiar de página.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setModelsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!modelsOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setModelsOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [modelsOpen]);
+
+  const solid = scrolled || modelsOpen;
 
   return (
     <>
-      {/* Top bar oscura (solo desktop) - ESTÁTICA */}
-      <div className="hidden md:flex justify-between items-center bg-[#101319] px-5 py-2 md:px-10 lg:px-20 text-xs text-gray-300 z-60">
-  <div className="flex gap-6">
-    <Link href="/contacto" className="hover:text-white transition-colors duration-200">
-      Contacto
-    </Link>
-  </div>
-
-  <div className="relative group">
-    <div className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors duration-200">
-      <MapPin size={14} />
-      <span className="text-gray-400 group-hover:text-white">Nuestras sucursales</span>
-      <ChevronDown size={12} className="transition-transform group-hover:rotate-180" />
-    </div>
-
-    {/* Dropdown al hover */}
-    <div className="absolute right-0 top-full mt-2 w-64 bg-[#101319] border border-white/20 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-      <div className="py-3">
-        <Link
-          href="https://maps.app.goo.gl/T5q3Wp6M3vaJyFka9"
-          target="_blank"                  // ← Abre en nueva pestaña
-          rel="noopener noreferrer"        // ← Seguridad recomendada
-          className="flex items-center px-5 py-3 hover:bg-white/10 transition-colors duration-200 text-sm"
-        >
-          <MapPin size={14} className="mr-2 shrink-0" />
-          <div>
-            <p className="">Tucumán Centro</p>
-            <p className="text-xs text-gray-400">Santiago del Estero 902</p>
+      {/* Barra superior: horario y sucursales */}
+      <div id="top" className="hidden items-center justify-between bg-[#0b0d11] px-6 py-2 text-xs text-gray-400 md:flex lg:px-16">
+        <span className="inline-flex items-center gap-1.5">
+          <Clock size={13} aria-hidden />
+          {HORARIO_CORTO}
+        </span>
+        <div className="group relative">
+          <button className="inline-flex items-center gap-1.5 transition-colors hover:text-white" aria-haspopup="true">
+            <MapPin size={13} aria-hidden />
+            Nuestras sucursales
+            <ChevronDown size={12} className="transition-transform group-hover:rotate-180" />
+          </button>
+          <div className="invisible absolute right-0 top-full z-[60] w-64 pt-2 opacity-0 transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#191d24] py-1.5 shadow-xl shadow-black/40">
+              {SUCURSALES.map((s) => (
+                <a
+                  key={s.slug}
+                  href={s.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 px-4 py-2.5 text-sm transition-colors hover:bg-white/[0.05]"
+                >
+                  <MapPin size={14} className="mt-0.5 shrink-0 text-gray-500" />
+                  <span>
+                    <span className="block text-white">{s.nombre.replace("UB Motors ", "")}</span>
+                    <span className="block text-xs text-gray-400">{s.direccion}</span>
+                  </span>
+                </a>
+              ))}
+              <p className="border-t border-white/[0.08] px-4 pb-1.5 pt-2.5 text-xs text-gray-500">{HORARIO_CORTO}</p>
+            </div>
           </div>
-        </Link>
-
-        <Link
-          href="https://maps.app.goo.gl/NdJzWHRAxTDTK4Wz8"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center px-5 py-3 hover:bg-white/10 transition-colors duration-200 text-sm"
-        >
-          <MapPin size={14} className="mr-2 shrink-0" />
-          <div>
-            <p className="">Salta</p>
-            <p className="text-xs text-gray-400">Av. Belgrano 1050</p>
-          </div>
-        </Link>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
 
-      {/* Main navbar - STICKY con efecto glassmorphism */}
+      {/* Barra principal */}
       <nav
-        className={`
-          fixed left-0 w-full z-50
-          flex justify-between items-center gap-4
-          text-sm  lg:px-20 px-6 py-4
-          transition-all duration-300 ease-in-out
-          ${
-            scrolled
-              ? "top-0 bg-[#101319]/95 backdrop-blur-xl text-white shadow-2xl border-b border-white/10"
-              : "md:top-8 top-0 bg-transparent text-white"
-          }
-        `}
+        className={`fixed left-0 z-50 w-full transition-[background-color,top,border-color] duration-200 ${
+          solid ? "top-0 border-b border-white/[0.08] bg-[#0b0d11]" : "top-0 border-b border-transparent bg-transparent md:top-8"
+        }`}
       >
-        {/* Logo a la izquierda con absolute */}
-        <div className="flex items-center gap-3 absolute left-6 md:left-20">
-          <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/Logos/audi.svg"
-              alt="Audi"
-              width={96}
-              height={24}
-              className="w-20 md:w-24 h-auto brightness-0 invert hover:scale-105 transition-transform duration-300"
-              priority
-            />
-            <div className="hidden md:block h-6 w-px bg-white/30" />
-            <span className="hidden lg:block text-sm font-medium text-white/80 group-hover:text-white transition-colors">
-              UB Motors
-            </span>
+        <div className="flex h-16 items-center gap-8 px-6 text-sm text-white lg:px-16">
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="UB Motors, inicio">
+            <Image src="/Logos/audi.svg" alt="Audi" width={80} height={28} className="h-8 w-20 object-cover brightness-0 invert md:h-9 md:w-24" priority />
+            <span className="hidden h-5 w-px bg-white/30 lg:block" aria-hidden />
+            <span className="hidden text-white/80 lg:block">UB Motors</span>
           </Link>
-        </div>
-        
-        {/* Mobile menu button */}
-        <div className="md:hidden ml-auto">
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-white hover:bg-white/10 transition-colors"
-                aria-label="Toggle menu"
+
+          <div className="hidden items-center gap-6 md:flex">
+            <button
+              onClick={() => setModelsOpen((v) => !v)}
+              aria-expanded={modelsOpen}
+              aria-controls="menu-modelos"
+              className={`py-5 transition-colors hover:text-white ${modelsOpen ? "text-white" : "text-white/85"}`}
+            >
+              Modelos
+            </button>
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`py-5 transition-colors hover:text-white ${pathname === l.href ? "text-white" : "text-white/85"}`}
               >
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetTitle></SheetTitle>
-            <SheetContent side="right" className="w-full bg-[#101319] text-white p-0 border-none">
-              <MobileMenu close={() => setMobileOpen(false)} />
-            </SheetContent>
-          </Sheet>
+                {l.title}
+              </Link>
+            ))}
+          </div>
+
+          <div className="ml-auto md:hidden">
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <button className="rounded-lg p-2 hover:bg-white/10" aria-label="Abrir menú">
+                  <Menu className="size-6" />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-full border-none bg-[#101319] p-0 text-white">
+                <SheetTitle className="sr-only">Menú</SheetTitle>
+                <MobileMenu close={() => setMobileOpen(false)} />
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
 
-        {/* Desktop menu - CON ml-auto PARA EMPUJARLO A LA DERECHA */}
-        <div className="hidden md:flex gap-8 items-center ml-auto">
-          <MegaMenuDropdown title="Modelos" scrolled={scrolled} />
-          <NavLink href="/nosotros" scrolled={scrolled}>
-            Nosotros
-          </NavLink>
-          <NavLink href="/post-venta" scrolled={scrolled}>
-            Post Venta
-          </NavLink>
-          <NavLink href="/Grupo-Pueble" scrolled={scrolled}>
-           Grupo Pueble
-          </NavLink>
-          <NavLink href="/contacto" scrolled={scrolled}>
-            Contacto
-          </NavLink>
-          <NavLink href="/denuncias" scrolled={scrolled}>
-            Denuncias
-          </NavLink>
-        </div>
+        {modelsOpen && <ModelsFlyout close={() => setModelsOpen(false)} />}
       </nav>
     </>
   );
 }
 
-function NavLink({ 
-  href,  
-  children 
-}: { 
-  href: string; 
-  scrolled: boolean; 
-  children: React.ReactNode;
-}) {
+type Filtro = Motor | Carroceria | string;
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <Link
-      href={href}
-      className="relative group inline-block py-2"
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`rounded-lg px-3 py-2 text-sm transition-colors ${
+        active ? "bg-white text-[#101319]" : "bg-white/[0.06] text-white hover:bg-white/[0.12]"
+      }`}
     >
-      <span className="cursor-pointer transition-colors duration-200 whitespace-nowrap">
-        {children}
-      </span>
-      <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full" />
-    </Link>
+      {children}
+    </button>
   );
 }
 
-function MegaMenuDropdown({ title, scrolled }: { title: string; scrolled: boolean }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const vehicleCategories = [
-    { name: "Serie A", vehicles: MODELOS.filter(m => m.nombre.startsWith("A")) },
-    { name: "Serie Q", vehicles: MODELOS.filter(m => m.nombre.startsWith("Q")) },
-  ];
-
-  const filteredVehicles = selectedCategory === "all"
-    ? MODELOS
-    : vehicleCategories.find(cat => cat.name === selectedCategory)?.vehicles || [];
-
-  const handleLinkClick = () => setIsOpen(false);
-  const handleTitleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsOpen(prev => !prev);
-  };
+// Menú de modelos al estilo audi.com.ar: filtros a la izquierda, grilla a la derecha.
+function ModelsFlyout({ close }: { close: () => void }) {
+  const [activos, setActivos] = useState<Filtro[]>([]);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
+    panel.current?.focus();
+  }, []);
 
-  // Bloquear scroll del body cuando el mega menú está abierto
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
+  const toggle = (f: Filtro) => setActivos((p) => (p.includes(f) ? p.filter((x) => x !== f) : [...p, f]));
+
+  const resultados = useMemo(() => {
+    const motores = activos.filter((f) => (MOTORES as string[]).includes(f));
+    const carrocerias = activos.filter((f) => (CARROCERIAS as string[]).includes(f));
+    const modelos = activos.filter((f) => MODELOS.some((m) => m.slug === f));
+    return MODELOS.filter((m) => modelos.length === 0 || modelos.includes(m.slug))
+      .map((m) => ({
+        modelo: m,
+        versiones: m.versiones.filter(
+          (v) =>
+            (motores.length === 0 || motores.includes(v.motor)) &&
+            (carrocerias.length === 0 || carrocerias.includes(v.carroceria)),
+        ),
+      }))
+      .filter((r) => r.versiones.length > 0);
+  }, [activos]);
+
+  const total = resultados.reduce((n, r) => n + r.versiones.length, 0);
 
   return (
-    <div className="relative" ref={dropdownRef}>
-      <div className="relative group inline-block py-2">
-        <button
-          onClick={handleTitleClick}
-          className="flex items-center gap-1 bg-transparent border-none text-inherit font-inherit p-0"
-          aria-haspopup="true"
-          aria-expanded={isOpen}
-        >
-          {title}
-          <ChevronDown size={16} className={isOpen ? 'rotate-180' : ''} />
-        </button>
-        <div className={`absolute bottom-0 left-0 h-0.5 bg-white ${isOpen ? "w-full" : "w-0 group-hover:w-full"}`} />
-      </div>
+    <>
+      <div className="fixed inset-0 top-16 -z-10 bg-black/60" onClick={close} aria-hidden />
+      <div
+        id="menu-modelos"
+        ref={panel}
+        tabIndex={-1}
+        className="absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/[0.08] bg-[#101319] text-white outline-none"
+      >
+        <div className="mx-auto grid max-w-screen-2xl gap-10 px-6 py-10 lg:grid-cols-[240px_1fr] lg:px-16">
+          <aside className="space-y-6">
+            <div className="flex flex-wrap gap-2">
+              {MOTORES.map((m) => (
+                <Chip key={m} active={activos.includes(m)} onClick={() => toggle(m)}>
+                  {m === "Eléctrico" ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Zap size={14} aria-hidden />
+                      Eléctricos
+                    </span>
+                  ) : (
+                    m
+                  )}
+                </Chip>
+              ))}
+            </div>
+            <div>
+              <p className="mb-2 text-sm text-gray-400">Modelos</p>
+              <div className="flex flex-wrap gap-2">
+                {MODELOS.map((m) => (
+                  <Chip key={m.slug} active={activos.includes(m.slug)} onClick={() => toggle(m.slug)}>
+                    {m.nombre}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 text-sm text-gray-400">Carrocería</p>
+              <div className="flex flex-wrap gap-2">
+                {CARROCERIAS.map((c) => (
+                  <Chip key={c} active={activos.includes(c)} onClick={() => toggle(c)}>
+                    {c}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col items-start gap-3 pt-2 text-sm">
+              {activos.length > 0 && (
+                <button onClick={() => setActivos([])} className="text-gray-400 underline-offset-4 hover:text-white hover:underline">
+                  Restablecer filtros
+                </button>
+              )}
+              <Link href="/modelos" onClick={close} className="border-b border-white/60 pb-0.5 hover:border-white">
+                Ver todos los modelos
+              </Link>
+            </div>
+          </aside>
 
-      {isOpen && (
-        <>
-          <div className="fixed inset-0 bg-black/70 z-40" onClick={() => setIsOpen(false)} />
-          
-          <div 
-            className={`fixed inset-x-0 bg-[#101319] text-white shadow-2xl z-50 flex flex-col border-t border-white/10 ${
-              scrolled ? "top-0" : "md:top-8 top-0"
-            }`}
-            style={{ height: scrolled ? '100vh' : 'calc(100vh - 32px)' }}
-          >
-            {/* Botón cerrar */}
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 md:right-20 p-2 hover:bg-white/10 rounded-full transition-colors z-10"
-              aria-label="Cerrar menú"
-            >
-              <X size={24} />
-            </button>
-
-            <div className="flex-1 overflow-y-auto">
-              <div className="mx-auto max-w-screen-2xl px-6 md:px-10 lg:px-20 py-12">
-                <div className="hidden md:flex justify-start gap-12 pb-8 border-b border-white/20">
-                  <button
-                    onClick={() => setSelectedCategory("all")}
-                    className={`text-sm  pb-3 border-b-2 ${
-                      selectedCategory === "all"
-                        ? "border-white text-white"
-                        : "border-transparent text-gray-400 hover:text-white"
-                    }`}
+          <div>
+            <p className="mb-4 text-sm text-gray-400">
+              {activos.length === 0 ? "Todos los modelos" : "Resultados"} ({total || 0}
+              {activos.length === 0 ? "" : ` de ${TOTAL_VERSIONES}`})
+            </p>
+            {resultados.length === 0 ? (
+              <p className="rounded-2xl border border-white/10 p-8 text-gray-400">No hay modelos con esa combinación.</p>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4">
+                {resultados.map(({ modelo, versiones }) => (
+                  <Link
+                    key={modelo.slug}
+                    href={`/modelos/${modelo.slug}`}
+                    onClick={close}
+                    className="group flex flex-col rounded-2xl border border-white/10 bg-[#1a1e25] p-5 transition-colors hover:border-white/25 hover:bg-[#20252d]"
                   >
-                    Todos los modelos
-                  </button>
-                  {vehicleCategories.map((category) => (
-                    <button
-                      key={category.name}
-                      onClick={() => setSelectedCategory(category.name)}
-                      className={`text-sm  pb-3 border-b-2 ${
-                        selectedCategory === category.name
-                          ? "border-white text-white"
-                          : "border-transparent text-gray-400 hover:text-white"
-                      }`}
-                    >
-                      {category.name}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pb-10 pt-8">
-                  {filteredVehicles.map((model) => (
-                    <Link
-                      key={model.slug}
-                      href={`/modelos/${model.slug}`}
-                      onClick={handleLinkClick}
-                      className="card group p-6"
-                    >
-                      <h3 className="text-2xl font-light">{model.nombre}</h3>
-                      <div className="relative my-4 h-32">
-                        <ModelImage
-                          modelo={model}
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <p className="text-sm text-gray-400">
-                        {model.versiones.length} {model.versiones.length === 1 ? "versión" : "versiones"}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
+                    <div className="flex items-start justify-between">
+                      <span className="text-xl text-gray-200">{modelo.nombre}</span>
+                      {versiones.some((v) => v.motor === "Eléctrico") && (
+                        <span className="rounded-md bg-white/[0.08] p-1.5 text-gray-300" title="100% eléctrico">
+                          <Zap size={14} aria-label="Eléctrico" />
+                        </span>
+                      )}
+                    </div>
+                    <div className="relative my-3 h-24 md:h-28">
+                      <ModelImage modelo={modelo} sizes="240px" />
+                    </div>
+                    <div className="mt-auto flex items-center justify-between text-sm text-gray-400">
+                      <span>
+                        {versiones.length} {versiones.length === 1 ? "versión" : "versiones"}
+                      </span>
+                      <ChevronRight size={16} className="transition-colors group-hover:text-white" />
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </div>
-
-            <div className="border-t border-white/10 bg-[#0a0d11]">
-              <div className="mx-auto max-w-screen-2xl px-6 md:px-10 lg:px-20 py-6 text-center">
-                <Link
-                  href="/modelos"
-                  onClick={handleLinkClick}
-                  className="inline-flex items-center text-lg  hover:text-gray-300"
-                >
-                  Explorar todos los modelos
-                  <svg className="ml-3 w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
+            )}
           </div>
-        </>
-      )}
-    </div>
+        </div>
+      </div>
+    </>
   );
 }
 
-// Menú móvil con diseño Audi
 function MobileMenu({ close }: { close: () => void }) {
-  const menuItems = [
-    { title: "Modelos", href: "/modelos" },
-    { title: "Nosotros", href: "/nosotros" },
-    { title: "Post Venta", href: "/post-venta" },
-    { title: "Grupo Pueble", href: "/Grupo-Pueble" },
-    { title: "Contacto", href: "/contacto" },
-    { title: "Denuncias", href: "/denuncias" },
-  ];
-
   return (
-    <div className="h-full flex flex-col bg-linear-to-b from-[#101319] to-[#1a1d24]">
-      {/* Header del menú móvil */}
-      <div className="flex items-center justify-between p-6 border-b border-white/10">
-        <Link href="/" onClick={close} className="flex items-center">
-          <Image
-            src="/Logos/audi.svg"
-            alt="Audi"
-            width={96}
-            height={24}
-            className="brightness-0 invert"
-          />
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-5">
+        <Link href="/" onClick={close} aria-label="Inicio">
+          <Image src="/Logos/audi.svg" alt="Audi" width={80} height={28} className="h-8 w-20 object-cover brightness-0 invert" />
         </Link>
+        <button onClick={close} className="rounded-lg p-2 hover:bg-white/10" aria-label="Cerrar menú">
+          <X className="size-6" />
+        </button>
       </div>
 
-      {/* Contenido scrollable */}
       <div className="flex-1 overflow-y-auto">
-        {menuItems.map((item) => (
-          <div key={item.title} className="border-b border-white/10">
+        <p className="px-6 pb-2 pt-6 text-sm text-gray-400">Modelos</p>
+        <div className="grid grid-cols-2 gap-2 px-6">
+          {MODELOS.map((m) => (
             <Link
-              href={item.href}
+              key={m.slug}
+              href={`/modelos/${m.slug}`}
               onClick={close}
-              className="block px-6 py-5 text-lg  hover:bg-white/5 transition-colors duration-200"
+              className="rounded-xl border border-white/10 bg-[#1a1e25] p-3"
             >
-              {item.title}
+              <span className="text-base">{m.nombre}</span>
+              <span className="relative mt-1 block h-14">
+                <ModelImage modelo={m} sizes="160px" />
+              </span>
             </Link>
-          </div>
-        ))}
-
-        {/* Footer contacto */}
-        <div className="p-6 mt-6 bg-white/5 border-t border-white/10">
-          <Link
-            href="/contacto"
-            onClick={close}
-            className="btn btn-primary w-full mb-4"
-          >
-            <MapPin size={20} />
-            Contacto
-          </Link>
-          <p className="text-center text-sm text-gray-400">Lunes a viernes, de 08:00 a 17:30</p>
+          ))}
+        </div>
+        <nav className="mt-6 border-t border-white/[0.08]">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={close}
+              className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4 text-base hover:bg-white/[0.04]"
+            >
+              {l.title}
+              <ChevronRight size={18} className="text-gray-500" />
+            </Link>
+          ))}
+        </nav>
+        <div className="space-y-1 px-6 py-6 text-sm text-gray-400">
+          {SUCURSALES.map((s) => (
+            <p key={s.slug}>
+              {s.nombre.replace("UB Motors ", "")} · {s.direccion}
+            </p>
+          ))}
+          <p className="pt-2">{HORARIO_CORTO}</p>
         </div>
       </div>
     </div>

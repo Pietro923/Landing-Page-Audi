@@ -139,6 +139,8 @@
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+    /* Escala base 15px (en vez de 16px): el sitio se veía como con zoom al 110 % */
+    font-size: 93.75%;
   }
 }
 

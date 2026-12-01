@@ -1,21 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ChevronUp, Facebook, Instagram, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import Image from 'next/image';
+import { ChevronUp, Facebook, Instagram } from 'lucide-react';
 import { PietroButton } from './p-popover';
 import { MODELOS } from '@/data/modelos';
+import { HORARIO, SUCURSALES } from '@/data/sucursales';
 
-const footerCategories = [
+const columnas = [
   {
-    title: 'Modelos',
+    titulo: 'Modelos',
     links: [
       { label: 'Todos los modelos', href: '/modelos' },
       ...MODELOS.map((m) => ({ label: m.titulo.replace('Nuevo ', ''), href: `/modelos/${m.slug}` })),
     ],
   },
   {
-    title: 'Servicios',
+    titulo: 'Servicios',
     links: [
       { label: 'Postventa', href: '/post-venta' },
       { label: 'Concesionarios', href: '/concesionarios' },
@@ -23,7 +25,7 @@ const footerCategories = [
     ],
   },
   {
-    title: 'UB Motors',
+    titulo: 'UB Motors',
     links: [
       { label: 'Nosotros', href: '/nosotros' },
       { label: 'Grupo Pueble', href: '/Grupo-Pueble' },
@@ -33,185 +35,135 @@ const footerCategories = [
   },
 ];
 
-const socialLinks = [
+const redes = [
   { Icon: Facebook, href: 'https://www.facebook.com/ubmotorstucuman', label: 'Facebook' },
   { Icon: Instagram, href: 'https://www.instagram.com/audiubmotors/', label: 'Instagram' },
 ];
 
-const contactInfo = [
-  { 
-    title: 'Ventas',
-    email: 'rojas.gonzalo@ubmotors.com.ar',
-    icon: Mail
-  },
-  { 
-    title: 'Postventa',
-    email: 'celeste.lopez@ubmotors.com.ar',
-    icon: Mail
-  },
-  { 
-    title: 'Repuestos',
-    email: 'repuestos@ubmotors.com.ar',
-    icon: Mail
-  },
-  { 
-    title: 'Turnos',
-    email: 'contacto@ubmotors.com.ar',
-    icon: Mail
-  },
+const correos = [
+  { area: 'Ventas', email: 'rojas.gonzalo@ubmotors.com.ar' },
+  { area: 'Postventa', email: 'celeste.lopez@ubmotors.com.ar' },
+  { area: 'Repuestos', email: 'repuestos@ubmotors.com.ar' },
+  { area: 'Turnos', email: 'contacto@ubmotors.com.ar' },
 ];
 
+// El año se calcula en el navegador: la página se genera estática en el build,
+// así que un new Date() en el servidor quedaría fijo en el año del deploy.
+const sinSuscripcion = () => () => {};
+function useAnioActual() {
+  return useSyncExternalStore(
+    sinSuscripcion,
+    () => new Date().getFullYear(),
+    () => null,
+  );
+}
+
 export default function Footer() {
-  const [openSection, setOpenSection] = useState<number | null>(null);
+  const anio = useAnioActual();
 
   return (
-    <footer className="bg-black text-white pt-16 pb-12">
-      <div className="max-w-screen-2xl mx-auto px-6 md:px-12 lg:px-16">
-          
-
-        {/* UB Motors Info */}
-        <div className="mb-16 pb-16 ">
-          <div className="mb-12">
-            <h3 className="text-3xl md:text-4xl font-light mb-3">UB Motors</h3>
-            <p className="text-gray-400 text-lg font-light">Distribuidor oficial Audi en el Norte Argentino</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-12">
-            {/* Sucursal Tucumán Centro */}
-            <div>
-              <h4 className="text-xl font-light mb-5 text-white">Tucumán - Centro</h4>
-              <div className="space-y-4 text-gray-400">
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-1 shrink-0 text-gray-500" />
-                  <div>
-                    <p className="text-white font-light">Santiago del Estero 902</p>
-                    <p className="font-light">Tucumán, Argentina</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone size={18} className="shrink-0 text-gray-500" />
-                  <a href="tel:03814976908" className="hover:text-white transition font-light">
-                    0381 497-6908
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Clock size={18} className="shrink-0 text-gray-500" />
-                  <p className="font-light">Lun - Vie: 08:00 a 17:30 hs</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Sucursal Salta */}
-            <div>
-              <h4 className="text-xl font-light mb-5 text-white">Salta</h4>
-              <div className="space-y-4 text-gray-400">
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-1 shrink-0 text-gray-500" />
-                  <div>
-                    <p className="text-white font-light">Av. Belgrano 1050</p>
-                    <p className="font-light">Salta, Argentina</p>
-                    <p className="text-sm mt-2 text-[#BB0A30] font-medium">También Ducati</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone size={18} className="shrink-0 text-gray-500" />
-                  <a href="tel:03814976908" className="hover:text-white transition font-light">
-                    0381 497-6908
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Clock size={18} className="shrink-0 text-gray-500" />
-                  <p className="font-light">Lun - Vie: 08:00 a 17:30 hs</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contactos */}
-          <div className="mt-12">
-            <h4 className="text-xl font-light mb-6 text-white">Contacto</h4>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {contactInfo.map((contact) => (
-                <div key={contact.title} className="space-y-2">
-                  <p className="text-sm font-medium text-gray-300">{contact.title}</p>
-                  <a 
-                    href={`mailto:${contact.email}`}
-                    className="text-sm text-gray-400 hover:text-white transition flex items-center gap-2 font-light"
-                  >
-                    <contact.icon size={16} />
-                    {contact.email}
-                  </a>
-                </div>
+    <footer className="border-t border-white/[0.08] bg-[#0b0d11] text-white">
+      <div className="mx-auto max-w-screen-xl px-6 py-16">
+        {/* Marca + sucursales */}
+        <div className="grid gap-12 border-b border-white/[0.08] pb-12 lg:grid-cols-[1.2fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="mb-5 inline-flex items-center gap-3">
+              <Image src="/Logos/audi.svg" alt="Audi" width={80} height={28} className="h-8 w-20 object-cover brightness-0 invert" />
+              <span className="h-5 w-px bg-white/30" aria-hidden />
+              <span className="text-sm text-white/80">UB Motors</span>
+            </Link>
+            <p className="max-w-xs text-sm leading-relaxed text-gray-400">
+              Concesionario oficial Audi en Tucumán y Salta. {HORARIO}.
+            </p>
+            <div className="mt-6 flex gap-2">
+              {redes.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-10 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  <Icon size={18} />
+                </a>
               ))}
             </div>
           </div>
-        </div>
 
-        {/* Botón Trabaja con Nosotros y Redes Sociales */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16 pb-12 border-b border-gray-800">
-          {/* Volver arriba */}
-          <div>
-            <a href="#top" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition">
-              Volver arriba
-              <ChevronUp size={20} />
-            </a>
-          </div>
-
-          {/* Botón Trabaja con Nosotros */}
-          <div>
-            <Link href="/trabaja-con-nosotros" className="btn btn-secondary">
-              Trabajá con nosotros
-            </Link>
-          </div>
-
-          {/* Redes sociales */}
-          <div className="flex gap-6">
-            {socialLinks.map(({ Icon, href, label }) => (
-              <a 
-                key={label} 
-                href={href} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label={label}
-                className="text-gray-400 hover:text-white transition"
-              >
-                <Icon size={24} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Categorías */}
-        <div className="space-y-8 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8 mb-16">
-          {footerCategories.map((cat, index) => (
-            <div key={cat.title}>
-              <button
-                onClick={() => setOpenSection(openSection === index ? null : index)}
-                className="flex items-center justify-between w-full lg:cursor-default text-left mb-4"
-              >
-                <h4 className="font-light text-lg">{cat.title}</h4>
-                <ChevronDown className={`lg:hidden transition-transform ${openSection === index ? 'rotate-180' : ''}`} />
-              </button>
-              <ul className={`space-y-3 ${openSection === index || openSection === null ? 'block' : 'hidden'} lg:block`}>
-                {cat.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-gray-400 hover:text-white transition font-light">
-                      {link.label}
-                    </Link>
+          {SUCURSALES.map((s) => (
+            <div key={s.slug}>
+              <Link href={s.href} className="mb-3 inline-block text-base hover:text-gray-300">
+                {s.nombre.replace('UB Motors ', '')}
+              </Link>
+              <ul className="space-y-1.5 text-sm text-gray-400">
+                <li>
+                  <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    {s.direccion}, {s.ciudad}
+                  </a>
+                </li>
+                {s.telefono && (
+                  <li>
+                    <a href={`tel:${s.telefono.numero}`} className="tabular-nums hover:text-white">
+                      {s.telefono.label}
+                    </a>
+                  </li>
+                )}
+                {s.comerciales.map((c) => (
+                  <li key={c.whatsapp}>
+                    <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                      {c.nombre} · <span className="tabular-nums">{c.telefono}</span>
+                    </a>
                   </li>
                 ))}
+                {s.slug === 'salta' && <li className="text-gray-500">También Ducati</li>}
               </ul>
             </div>
           ))}
         </div>
 
-        {/* Pie de página */}
-        <div className="pt-8 border-t border-gray-800 text-sm text-gray-400">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="font-light">© {new Date().getFullYear()} UB Motors. Todos los derechos reservados.</p>
-            <div className="flex gap-6">
-              <PietroButton  />
-            </div>
+        {/* Navegación + correos */}
+        <div className="grid gap-10 border-b border-white/[0.08] py-12 sm:grid-cols-2 lg:grid-cols-4">
+          {columnas.map((col) => (
+            <nav key={col.titulo} aria-label={col.titulo}>
+              <h3 className="mb-4 text-sm text-gray-500">{col.titulo}</h3>
+              <ul className="space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm text-gray-300 transition-colors hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div>
+            <h3 className="mb-4 text-sm text-gray-500">Correos</h3>
+            <ul className="space-y-2.5">
+              {correos.map((c) => (
+                <li key={c.email} className="text-sm">
+                  <span className="block text-gray-500">{c.area}</span>
+                  <a href={`mailto:${c.email}`} className="break-all text-gray-300 hover:text-white">
+                    {c.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Pie */}
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-sm text-gray-500 md:flex-row">
+          <p>
+            © {anio ?? ''} UB Motors. Todos los derechos reservados.
+          </p>
+          <div className="flex items-center gap-6">
+            <PietroButton />
+            <a href="#top" className="inline-flex items-center gap-1 transition-colors hover:text-white">
+              Volver arriba
+              <ChevronUp size={16} />
+            </a>
           </div>
         </div>
       </div>

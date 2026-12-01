@@ -7,7 +7,6 @@ export default function GrupoPueblePage() {
       {/* Hero */}
       <section className="relative h-screen overflow-hidden">
         {/* Background */}
-        {/* RECOMENDACIÓN: Imagen del grupo de empresas, o vista aérea de los concesionarios, o logo del grupo destacado */}
         <Image
             src="/Concesionarios/salta/exterior.jpg"
             sizes="100vw"
@@ -24,9 +23,8 @@ export default function GrupoPueblePage() {
             <span className="eyebrow">
               Grupo Empresarial
             </span>
-            <div className="h-px w-20 bg-white mt-2 mx-auto" />
           </div>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light mb-6 tracking-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-6xl font-light mb-6 tracking-tight">
             Grupo Pueble
           </h1>
           <div className="flex justify-center mb-8">
@@ -39,7 +37,7 @@ export default function GrupoPueblePage() {
             />
           </div>
           <p className="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto font-light leading-relaxed">
-            Un grupo empresarial con más de 20 años de trayectoria, líder en maquinaria agrícola, vehículos y motocicletas premium
+            Un grupo empresarial con más de 20 años de trayectoria, en maquinaria agrícola, autos, camiones y motos
           </p>
         </div>
       </section>
@@ -53,14 +51,13 @@ export default function GrupoPueblePage() {
             <span className="eyebrow">
               Historia
             </span>
-            <div className="h-px w-20 bg-white mt-2 mx-auto" />
           </div>
           <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
             Más de 20 Años de Trayectoria
           </h2>
           <p className="text-gray-300 text-lg md:text-xl leading-relaxed font-light">
             Grupo Pueble es un grupo empresarial argentino con una sólida trayectoria en la comercialización 
-            de maquinaria agrícola, vehículos y motocicletas premium. Con presencia en Tucumán y Salta, nos destacamos 
+            de maquinaria agrícola, autos, camiones y motos. Con presencia en Tucumán y Salta, nos destacamos 
             por nuestro compromiso con la excelencia y la satisfacción de nuestros clientes.
           </p>
         </div>

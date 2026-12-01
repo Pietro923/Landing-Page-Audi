@@ -68,7 +68,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/40" />
 
               <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col justify-end px-6 pb-24 text-white md:pb-28">
-                <h1 className="mb-3 text-5xl font-light tracking-tight md:text-7xl">{slide.title}</h1>
+                <h1 className="mb-3 text-5xl font-light tracking-tight md:text-6xl">{slide.title}</h1>
                 <p className="mb-8 text-lg text-gray-200 md:text-xl">{slide.subtitle}</p>
                 <div>
                   <Link href={slide.link} className="btn btn-primary">

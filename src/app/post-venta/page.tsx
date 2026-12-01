@@ -23,7 +23,6 @@ const servicios = [
     icon: Calendar,
     title: 'Agenda tu Service',
     description: 'Reservá tu turno online de forma rápida y sencilla. Elegí fecha, hora y tipo de servicio.',
-    color: 'from-[#BB0A30] to-[#9a0828]',
     link: '/contacto',
     cta: 'Solicitar turno'
   },
@@ -31,7 +30,6 @@ const servicios = [
     icon: Package,
     title: 'Repuestos Originales',
     description: 'Garantía de calidad con repuestos certificados Audi. Stock permanente y entrega inmediata.',
-    color: 'from-gray-700 to-gray-900',
     link: '/contacto',
     cta: 'Consultar repuestos'
   },
@@ -39,15 +37,13 @@ const servicios = [
     icon: Shield,
     title: 'Garantía Audi',
     description: 'Protección total para tu vehículo con la garantía oficial de fábrica y extensiones disponibles.',
-    color: 'from-blue-600 to-blue-800',
     link: '#garantia',
     cta: 'Más información'
   },
   {
     icon: Settings,
     title: 'Accesorios Originales',
-    description: 'Personalizá tu Audi con accesorios oficiales. Estilo, funcionalidad y calidad premium.',
-    color: 'from-amber-600 to-amber-800',
+    description: 'Personalizá tu Audi con accesorios oficiales. Diseñados para cada modelo.',
     link: '#accesorios',
     cta: 'Explorar accesorios'
   },
@@ -110,10 +106,9 @@ export default function PostVentaPage() {
               <span className="eyebrow">
                 Post-Venta
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight tracking-tight">
               Servicio Excepcional para tu Audi
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed font-light">
@@ -142,7 +137,6 @@ export default function PostVentaPage() {
               <span className="eyebrow">
                 Nuestros servicios
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -159,14 +153,11 @@ export default function PostVentaPage() {
               return (
                 <div 
                   key={index}
-                  className="group relative overflow-hidden bg-white/5 rounded-2xl border border-white/10 hover:border-white/30 transition-all duration-500"
+                  className="group relative overflow-hidden bg-white/5 rounded-2xl border border-white/10 hover:border-white/30 transition-colors duration-200"
                 >
-                  {/* Gradiente de fondo en hover */}
-                  <div className={`absolute inset-0 bg-linear-to-br ${servicio.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`} />
-                  
                   <div className="relative p-8">
-                    <div className={`bg-linear-to-br ${servicio.color} w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-white/[0.06] text-gray-300">
+                      <Icon className="size-5" />
                     </div>
                     
                     <h3 className="text-2xl font-light mb-4">{servicio.title}</h3>
@@ -194,7 +185,6 @@ export default function PostVentaPage() {
               <span className="eyebrow">
                 Por qué elegirnos
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -211,10 +201,10 @@ export default function PostVentaPage() {
               return (
                 <div 
                   key={index}
-                  className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-[#BB0A30]/50 hover:bg-white/10 transition-all duration-300"
+                  className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-300"
                 >
-                  <div className="bg-[#BB0A30]/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-[#BB0A30]" />
+                  <div className="bg-[#5c6878]/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6 text-gray-400" />
                   </div>
                   
                   <h3 className="text-lg font-light mb-2">{beneficio.title}</h3>
@@ -246,7 +236,6 @@ export default function PostVentaPage() {
                 <span className="eyebrow">
                   Personalización
                 </span>
-                <div className="h-px w-20 bg-[#BB0A30] mt-2" />
               </div>
               
               <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -256,28 +245,28 @@ export default function PostVentaPage() {
               <p className="text-gray-300 text-lg mb-6 leading-relaxed">
                 Sumale a tu auto tu toque original y personal con los Accesorios 
                 Originales Audi. Diseñados específicamente para cada modelo, combinan 
-                funcionalidad, estilo y la calidad premium que caracteriza a la marca.
+                funcionalidad y estilo, con la calidad de la marca.
               </p>
 
               <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold mb-1">Diseño exclusivo</p>
+                    <p className="font-medium mb-1">Diseño exclusivo</p>
                     <p className="text-gray-400 text-sm">Perfecta integración con el diseño de tu Audi</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold mb-1">Calidad garantizada</p>
+                    <p className="font-medium mb-1">Calidad garantizada</p>
                     <p className="text-gray-400 text-sm">Certificación oficial de fábrica</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold mb-1">Instalación profesional</p>
+                    <p className="font-medium mb-1">Instalación profesional</p>
                     <p className="text-gray-400 text-sm">Montaje incluido por técnicos especializados</p>
                   </div>
                 </div>
@@ -300,7 +289,6 @@ export default function PostVentaPage() {
                 <span className="eyebrow">
                   Protección total
                 </span>
-                <div className="h-px w-20 bg-[#BB0A30] mt-2" />
               </div>
               
               <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -314,22 +302,22 @@ export default function PostVentaPage() {
               </p>
 
               <div className="bg-white/5 p-6 rounded-xl border border-white/10 mb-8">
-                <h4 className="font-bold text-xl mb-4">Cobertura incluida:</h4>
+                <h4 className="font-medium text-xl mb-4">Cobertura incluida:</h4>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-gray-300">3 años o 100.000 km de garantía de fábrica</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-gray-300">12 años de garantía contra corrosión</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-gray-300">Asistencia en ruta 24/7</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#BB0A30] shrink-0 mt-0.5" />
+                    <Shield className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
                     <span className="text-gray-300">Extensión de garantía disponible</span>
                   </li>
                 </ul>
@@ -360,7 +348,6 @@ export default function PostVentaPage() {
               <span className="eyebrow">
                 Dónde encontrarnos
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
             </div>
             
             <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
@@ -373,7 +360,7 @@ export default function PostVentaPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Tucumán Centro */}
-            <div className="bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300">
+            <div className="bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-white/30 transition-colors duration-300">
               <div className="relative h-48">
                 <Image
                   src="/Concesionarios/centro/salon.JPG"
@@ -401,7 +388,7 @@ export default function PostVentaPage() {
             </div>
 
             {/* Salta */}
-            <div className="bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300">
+            <div className="bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-white/30 transition-colors duration-300">
               <div className="relative h-48">
                 <Image
                   src="/Concesionarios/salta/taller.jpg"
@@ -411,7 +398,7 @@ export default function PostVentaPage() {
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-3">Salta</h3>
+                <h3 className="text-xl font-medium mb-3">Salta</h3>
                 <div className="space-y-2 mb-6">
                   <div className="flex items-start gap-2 text-gray-400 text-sm">
                     <MapPin size={16} className="shrink-0 mt-1" />

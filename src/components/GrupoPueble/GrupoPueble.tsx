@@ -44,7 +44,7 @@ const EMPRESAS: Empresa[] = [
     descripcion: "Concesionario oficial Ducati, ofreciendo motocicletas de alto rendimiento y estilo inigualable.",
     logo: "/GrupoPueble/logo/ducati_logo2.webp",
     imagen: "/GrupoPueble/vehiculo/ducati_vehiculo.webp",
-    link: "https://www.instagram.com/ducatitucuman/",
+    link: "https://www.ducatitucuman.com/",
   },
   {
     id: "cp-motors-kia",

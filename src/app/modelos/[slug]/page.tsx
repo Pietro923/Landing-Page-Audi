@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import ModelImage from '@/components/Modelos/ModelImage';
-import { MODELOS, formatUSD, getModelo } from '@/data/modelos';
+import { MODELOS, getModelo } from '@/data/modelos';
 
 export function generateStaticParams() {
   return MODELOS.map((m) => ({ slug: m.slug }));
@@ -53,10 +53,7 @@ export default async function ModeloPage({ params }: { params: Promise<{ slug: s
             <ChevronLeft size={16} />
             Todos los modelos
           </Link>
-          <h1 className="mb-3 text-5xl font-light tracking-tight md:text-7xl">{modelo.titulo}</h1>
-          {modelo.precioDesde && (
-            <p className="mb-2 text-xl md:text-2xl">Desde {formatUSD(modelo.precioDesde)}</p>
-          )}
+          <h1 className="mb-3 text-5xl font-light tracking-tight md:text-6xl">{modelo.titulo}</h1>
           <p className="mb-8 max-w-2xl text-lg text-gray-300">{modelo.bajada}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#versiones" className="btn btn-primary">
@@ -92,11 +89,6 @@ export default async function ModeloPage({ params }: { params: Promise<{ slug: s
               </article>
             ))}
           </div>
-          {modelo.precioSinImpuestos && (
-            <p className="mt-6 text-sm text-gray-500">
-              Precio sin impuestos nacionales: {formatUSD(modelo.precioSinImpuestos)}.
-            </p>
-          )}
         </div>
       </section>
 
@@ -122,7 +114,7 @@ export default async function ModeloPage({ params }: { params: Promise<{ slug: s
               <Link key={m.slug} href={`/modelos/${m.slug}`} className="card group p-5">
                 <h3 className="text-xl font-light">{m.nombre}</h3>
                 <div className="relative mt-3 h-24">
-                  <ModelImage modelo={m} className="object-contain transition-transform duration-500 group-hover:scale-105" />
+                  <ModelImage modelo={m} className="object-contain transition-transform duration-500" />
                 </div>
               </Link>
             ))}

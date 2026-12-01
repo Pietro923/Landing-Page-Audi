@@ -21,9 +21,6 @@ export interface Modelo {
   /** Foto ambientada para el encabezado de la página del modelo. */
   hero?: string;
   galeria?: { src: string; alt: string }[];
-  /** Precio "desde" en U$D, solo cuando está publicado por Audi Argentina. */
-  precioDesde?: number;
-  precioSinImpuestos?: number;
   versiones: Version[];
 }
 
@@ -70,8 +67,6 @@ export const MODELOS: Modelo[] = [
     titulo: 'Nuevo Audi A6',
     bajada: 'El sedán ejecutivo de Audi, renovado por completo: más eficiente, más silencioso y con un interior totalmente digital.',
     imagen: '/Vehiculos/A6.webp',
-    precioDesde: 123100,
-    precioSinImpuestos: 101376,
     versiones: [{ nombre: 'A6 Sedán', motor: 'Nafta', carroceria: 'Sedán' }],
   },
   {
@@ -80,7 +75,6 @@ export const MODELOS: Modelo[] = [
     titulo: 'Audi Q3',
     bajada: 'El SUV compacto de Audi, en versión SUV y Sportback. Diseñado para el día a día, con la calidad de siempre.',
     imagen: '/Vehiculos/Q3.webp',
-    precioDesde: 58900,
     versiones: [
       { nombre: 'Q3 SUV', motor: 'Nafta', carroceria: 'SUV' },
       { nombre: 'Q3 Sportback', motor: 'Nafta', carroceria: 'Sportback' },
@@ -105,6 +99,7 @@ export const MODELOS: Modelo[] = [
     nombre: 'Q6',
     titulo: 'Audi Q6 e-tron',
     bajada: 'El SUV 100% eléctrico de Audi, con plataforma PPE, carga rápida y autonomía para viajar sin pensar en el enchufe.',
+    imagen: '/Vehiculos/Q6.webp',
     versiones: [{ nombre: 'Q6 e-tron', motor: 'Eléctrico', carroceria: 'SUV' }],
   },
   {
@@ -139,6 +134,3 @@ export function getModelo(slug: string): Modelo | undefined {
   return MODELOS.find((m) => m.slug === slug.toLowerCase());
 }
 
-export function formatUSD(valor: number): string {
-  return `U$D ${valor.toLocaleString('es-AR')}`;
-}

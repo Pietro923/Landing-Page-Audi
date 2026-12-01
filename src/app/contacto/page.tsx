@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { MapPin, Phone, Mail, Clock, Send, User, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { SUCURSALES, whatsappLink } from '@/data/sucursales';
 
 const contactInfo = [
   {
@@ -25,7 +25,7 @@ const contactInfo = [
     title: 'Horarios',
     items: [
       'Lunes a Viernes',
-      '8:00 a 17:30 hs'
+      '8 a 13 y 14 a 18 h'
     ]
   },
 ];
@@ -116,10 +116,9 @@ export default function ContactoPage() {
               <span className="eyebrow">
                 Contacto
               </span>
-              <div className="h-px w-20 bg-[#BB0A30] mt-2" />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight tracking-tight">
               Estamos para ayudarte
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
@@ -141,7 +140,6 @@ export default function ContactoPage() {
                   <span className="eyebrow">
                     Contacto
                   </span>
-                  <div className="h-px w-20 bg-white mt-2" />
                 </div>
                 <h2 className="text-4xl md:text-5xl font-light mb-6 tracking-tight">
                   Información de Contacto
@@ -159,11 +157,11 @@ export default function ContactoPage() {
                   return (
                     <div 
                       key={index}
-                      className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300"
+                      className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-white/30 transition-colors duration-300"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="bg-[#BB0A30]/20 p-3 rounded-lg shrink-0">
-                          <Icon className="w-6 h-6 text-[#BB0A30]" />
+                        <div className="bg-[#5c6878]/20 p-3 rounded-lg shrink-0">
+                          <Icon className="w-6 h-6 text-gray-400" />
                         </div>
                         <div>
                           <h3 className="font-light text-xl mb-2">{info.title}</h3>
@@ -181,17 +179,17 @@ export default function ContactoPage() {
 
               {/* Departamentos */}
               <div>
-                <h3 className="text-2xl font-bold mb-6">Departamentos</h3>
+                <h3 className="text-2xl font-medium mb-6">Departamentos</h3>
                 <div className="space-y-4">
                   {departamentos.map((dept, index) => (
                     <div 
                       key={index}
-                      className="bg-white/5 p-5 rounded-xl border border-white/10 hover:bg-white/10 transition-all duration-300"
+                      className="bg-white/5 p-5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors duration-300"
                     >
-                      <h4 className="font-semibold text-lg mb-2">{dept.title}</h4>
+                      <h4 className="font-medium text-lg mb-2">{dept.title}</h4>
                       <a 
                         href={`mailto:${dept.email}`}
-                        className="text-[#BB0A30] hover:text-[#9a0828] transition-colors mb-2 inline-block"
+                        className="text-gray-400 hover:text-white transition-colors mb-2 inline-block"
                       >
                         {dept.email}
                       </a>
@@ -210,7 +208,6 @@ export default function ContactoPage() {
                     <span className="eyebrow">
                       Formulario
                     </span>
-                    <div className="h-px w-20 bg-white mt-2" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-light mb-3 tracking-tight">Completá el formulario</h2>
                   <p className="text-gray-400 font-light">
@@ -237,7 +234,7 @@ export default function ContactoPage() {
                           onChange={handleChange}
                           required
                           placeholder="Tu nombre"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                         />
                       </div>
                     </div>
@@ -258,7 +255,7 @@ export default function ContactoPage() {
                           onChange={handleChange}
                           required
                           placeholder="Tu apellido"
-                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                          className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                         />
                       </div>
                     </div>
@@ -281,7 +278,7 @@ export default function ContactoPage() {
                         onChange={handleChange}
                         required
                         placeholder="tu@email.com"
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                       />
                     </div>
                   </div>
@@ -303,7 +300,7 @@ export default function ContactoPage() {
                         onChange={handleChange}
                         required
                         placeholder="Tu teléfono"
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none"
                       />
                     </div>
                   </div>
@@ -325,7 +322,7 @@ export default function ContactoPage() {
                         required
                         rows={5}
                         placeholder="Tu mensaje..."
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-[#BB0A30] focus:ring-1 focus:ring-[#BB0A30] transition-all outline-none resize-none"
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 pl-12 text-white placeholder-gray-500 focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-colors outline-none resize-none"
                       />
                     </div>
                   </div>
@@ -352,8 +349,8 @@ export default function ContactoPage() {
                   {/* Success Message */}
                   {submitStatus === 'success' && (
                     <div className="bg-green-500/10 border border-green-500/50 rounded-lg p-4 text-center">
-                      <p className="text-green-400 font-semibold">
-                        ¡Mensaje enviado con éxito!
+                      <p className="text-green-400 font-medium">
+                        Mensaje enviado
                       </p>
                       <p className="text-gray-400 text-sm mt-1">
                         Nos comunicaremos contigo a la brevedad.
@@ -380,7 +377,6 @@ export default function ContactoPage() {
               <span className="eyebrow">
                 Ubicación
               </span>
-              <div className="h-px w-20 bg-white mt-2 mx-auto" />
             </div>
             <h2 className="text-4xl md:text-5xl font-light mb-4 tracking-tight">
               Visitanos
@@ -419,19 +415,19 @@ export default function ContactoPage() {
 
           <div className="max-w-xl mx-auto">
             {/* Salta */}
-            <div className="bg-white/5 p-8 rounded-xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300">
+            <div className="bg-white/5 p-8 rounded-xl border border-white/10 hover:border-white/30 transition-colors duration-300">
               <h3 className="text-2xl font-light mb-4">Audi Salta</h3>
               <div className="space-y-3 text-gray-400">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <MapPin className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <span>Av. Belgrano 1050, Salta Capital</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <Phone className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <span>(387) 431-5000</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
+                  <Mail className="w-5 h-5 text-gray-400 shrink-0 mt-1" />
                   <span>salta@ubmotors.com.ar</span>
                 </div>
               </div>
@@ -443,29 +439,30 @@ export default function ContactoPage() {
       {/* CTA WhatsApp */}
       <section className="py-20 px-6 bg-[#0a0d11]">
         <div className="max-w-screen-2xl mx-auto">
-          <div className="bg-linear-to-r from-green-600 to-green-700 rounded-2xl p-12 md:p-16 text-center">
+          <div className="bg-[#191d24] border border-white/10 rounded-2xl p-12 md:p-16 text-center">
             <div className="max-w-2xl mx-auto">
-              <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Image
-                  src="/Logos/whatsapp.svg"
-                  width={40}
-                  height={40}
-                  alt="WhatsApp"
-                  className="brightness-0 invert"
-                />
-              </div>
               <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
                 ¿Preferís WhatsApp?
               </h2>
-              <p className="text-xl text-white/90 mb-8 font-light">
-                Chateá directamente con nuestro equipo para una respuesta inmediata
+              <p className="text-lg text-gray-300 mb-8">
+                Escribile directo a un asesor de tu sucursal
               </p>
-              <Button 
-                size="lg" 
-                className="bg-white text-green-700 hover:bg-gray-100 font-semibold px-8"
-              >
-                Iniciar chat de WhatsApp
-              </Button>
+              <div className="flex flex-wrap justify-center gap-3">
+                {SUCURSALES.flatMap((suc) =>
+                  suc.comerciales.map((c) => (
+                    <a
+                      key={c.whatsapp}
+                      href={whatsappLink(c.whatsapp, `Hola ${c.nombre.split(' ')[0]}, quiero hacer una consulta.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      <span className="size-1.5 rounded-full bg-[#25D366]" aria-hidden />
+                      {c.nombre} · {suc.nombre.replace('UB Motors ', '')}
+                    </a>
+                  )),
+                )}
+              </div>
             </div>
           </div>
         </div>

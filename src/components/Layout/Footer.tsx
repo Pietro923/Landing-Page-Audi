@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { ChevronUp, Facebook, Instagram } from 'lucide-react';
 import { PietroButton } from './p-popover';
 import { MODELOS } from '@/data/modelos';
-import { HORARIO, SUCURSALES } from '@/data/sucursales';
+import { HORARIO, POSTVENTA, SUCURSALES, whatsappLink } from '@/data/sucursales';
 
 const columnas = [
   {
@@ -91,35 +91,66 @@ export default function Footer() {
             </div>
           </div>
 
-          {SUCURSALES.map((s) => (
-            <div key={s.slug}>
-              <Link href={s.href} className="mb-3 inline-block text-base hover:text-gray-300">
-                {s.nombre.replace('UB Motors ', '')}
-              </Link>
-              <ul className="space-y-1.5 text-sm text-gray-400">
-                <li>
-                  <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                    {s.direccion}, {s.ciudad}
-                  </a>
-                </li>
-                {s.telefono && (
+          <div className="space-y-6">
+            <h3 className="text-sm text-gray-500">Sucursales</h3>
+            {SUCURSALES.map((s) => (
+              <div key={s.slug}>
+                <Link href={s.href} className="mb-1.5 inline-block text-base hover:text-gray-300">
+                  {s.nombre.replace('UB Motors ', '')}
+                </Link>
+                <ul className="space-y-1 text-sm text-gray-400">
                   <li>
-                    <a href={`tel:${s.telefono.numero}`} className="tabular-nums hover:text-white">
-                      {s.telefono.label}
+                    <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                      {s.direccion}, {s.ciudad}
                     </a>
                   </li>
+                  {s.telefono && (
+                    <li>
+                      <a href={`tel:${s.telefono.numero}`} className="tabular-nums hover:text-white">
+                        {s.telefono.label}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-sm text-gray-500">Contacto rápido</h3>
+            <div>
+              <p className="mb-1.5 text-base">Comerciales</p>
+              <ul className="space-y-1 text-sm text-gray-400">
+                {SUCURSALES.flatMap((s) =>
+                  s.comerciales.map((c) => (
+                    <li key={c.whatsapp}>
+                      <a
+                        href={whatsappLink(c.whatsapp, `Hola ${c.nombre.split(' ')[0]}, quiero consultar por un Audi.`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-white"
+                      >
+                        {c.nombre} <span className="text-gray-500">· {s.nombre.replace('UB Motors ', '')}</span>
+                        <span className="block tabular-nums text-gray-500">{c.telefono}</span>
+                      </a>
+                    </li>
+                  )),
                 )}
-                {s.comerciales.map((c) => (
-                  <li key={c.whatsapp}>
-                    <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                      {c.nombre} · <span className="tabular-nums">{c.telefono}</span>
+              </ul>
+            </div>
+            <div>
+              <p className="mb-1.5 text-base">Postventa</p>
+              <ul className="space-y-1 text-sm text-gray-400">
+                {POSTVENTA.map((p) => (
+                  <li key={p.sucursal}>
+                    <a href={`tel:${p.tel}`} className="hover:text-white">
+                      {p.sucursal} <span className="tabular-nums text-gray-500">· {p.telefono}</span>
                     </a>
                   </li>
                 ))}
-                {s.slug === 'salta' && <li className="text-gray-500">También Ducati</li>}
               </ul>
             </div>
-          ))}
+          </div>
         </div>
 
         {/* Navegación + correos */}

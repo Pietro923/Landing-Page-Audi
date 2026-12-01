@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { enviarFormulario } from '@/lib/enviar-formulario';
 import Image from 'next/image';
 import { AlertTriangle, Shield, Send, User, Mail, Phone, MessageSquare } from 'lucide-react';
 
@@ -16,6 +17,7 @@ export default function DenunciasPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -25,19 +27,20 @@ export default function DenunciasPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg('');
+
+    const datos = formData;
+    const resultado = await enviarFormulario('denuncia', datos);
+    setIsSubmitting(false);
+
+    if (resultado.ok) {
       setSubmitStatus('success');
-      setFormData({
-        nombre: '',
-        apellido: '',
-        email: '',
-        telefono: '',
-        mensaje: ''
-      });
-      setTimeout(() => setSubmitStatus('idle'), 5000);
-    }, 1500);
+      setFormData({ nombre: '', apellido: '', email: '', telefono: '', mensaje: '' });
+      setTimeout(() => setSubmitStatus('idle'), 6000);
+    } else {
+      setSubmitStatus('error');
+      setErrorMsg(resultado.error ?? '');
+    }
   };
 
   return (
@@ -359,7 +362,15 @@ export default function DenunciasPage() {
                       </p>
                     </div>
                   )}
-                </form>
+
+                {/* Error */}
+                {submitStatus === 'error' && (
+                  <div role="alert" className="rounded-lg border border-red-400/40 bg-red-500/10 p-4 text-center">
+                    <p className="font-medium text-red-300">No se pudo enviar</p>
+                    <p className="mt-1 text-sm text-gray-400">{errorMsg}</p>
+                  </div>
+                )}
+              </form>
 
                 <p className="text-xs text-gray-500 mt-6 text-center">
                   Todas las denuncias son tratadas de forma confidencial y anónima si así lo deseas.

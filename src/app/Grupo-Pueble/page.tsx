@@ -1,5 +1,6 @@
 import Image from "next/image";
 import GrupoPueble from "@/components/GrupoPueble/GrupoPueble";
+import LogoMarquee from "@/components/GrupoPueble/LogoMarquee";
 
 export default function GrupoPueblePage() {
   return (
@@ -41,6 +42,8 @@ export default function GrupoPueblePage() {
           </p>
         </div>
       </section>
+
+      <LogoMarquee />
 
       <GrupoPueble />
 

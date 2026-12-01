@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { enviarFormulario } from '@/lib/enviar-formulario';
 import Image from 'next/image';
 import { MapPin, Phone, Mail, Clock, Send, User, MessageSquare } from 'lucide-react';
 import { SUCURSALES, whatsappLink } from '@/data/sucursales';
@@ -64,6 +65,7 @@ export default function ContactoPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -76,22 +78,20 @@ export default function ContactoPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simular envío del formulario
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg('');
+
+    const datos = formData;
+    const resultado = await enviarFormulario('contacto', datos);
+    setIsSubmitting(false);
+
+    if (resultado.ok) {
       setSubmitStatus('success');
-      setFormData({
-        nombre: '',
-        apellido: '',
-        email: '',
-        telefono: '',
-        mensaje: ''
-      });
-      
-      // Reset status después de 5 segundos
-      setTimeout(() => setSubmitStatus('idle'), 5000);
-    }, 1500);
+      setFormData({ nombre: '', apellido: '', email: '', telefono: '', mensaje: '' });
+      setTimeout(() => setSubmitStatus('idle'), 6000);
+    } else {
+      setSubmitStatus('error');
+      setErrorMsg(resultado.error ?? '');
+    }
   };
 
   return (
@@ -357,7 +357,15 @@ export default function ContactoPage() {
                       </p>
                     </div>
                   )}
-                </form>
+
+                {/* Error */}
+                {submitStatus === 'error' && (
+                  <div role="alert" className="rounded-lg border border-red-400/40 bg-red-500/10 p-4 text-center">
+                    <p className="font-medium text-red-300">No se pudo enviar</p>
+                    <p className="mt-1 text-sm text-gray-400">{errorMsg}</p>
+                  </div>
+                )}
+              </form>
 
                 <p className="text-xs text-gray-500 mt-6 text-center">
                   Al enviar este formulario, aceptás nuestra política de privacidad 

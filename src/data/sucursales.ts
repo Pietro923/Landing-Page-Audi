@@ -64,6 +64,26 @@ export const SUCURSALES: Sucursal[] = [
 
 export const DUCATI_URL = 'https://www.ducatitucuman.com/';
 
+// Ducati está oculto en todo el sitio hasta que la marca autorice mostrarla.
+// Para volver a publicarlo: poner true. Controla la sección de Salta, los textos
+// "También Ducati" y la empresa Masi S.A. en Grupo Pueble.
+export const MOSTRAR_DUCATI = false;
+
+// Postventa: línea por sucursal. Los números salen de la página de postventa del sitio;
+// cuando haya WhatsApp de postventa, agregar `whatsapp` y el botón lo usa.
+export interface ContactoPostventa {
+  sucursal: string;
+  telefono: string;
+  tel: string;
+  whatsapp?: string;
+}
+export const POSTVENTA: ContactoPostventa[] = [
+  { sucursal: 'Tucumán', telefono: '(381) 430-8201', tel: '+543814308201' },
+  { sucursal: 'Salta', telefono: '(387) 431-5001', tel: '+543874315001' },
+];
+export const EMAIL_POSTVENTA = 'celeste.lopez@ubmotors.com.ar';
+export const EMAIL_REPUESTOS = 'repuestos@ubmotors.com.ar';
+
 export function whatsappLink(numero: string, mensaje: string): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 }

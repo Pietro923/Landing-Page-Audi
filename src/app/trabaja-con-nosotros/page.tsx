@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { enviarFormulario } from '@/lib/enviar-formulario';
 import Image from 'next/image';
 import { Briefcase, Upload, Send } from 'lucide-react';
 
@@ -22,6 +23,7 @@ export default function TrabajaConNosotrosPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -37,26 +39,20 @@ export default function TrabajaConNosotrosPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg('');
+
+    const { cv, ...datos } = formData;
+    const resultado = await enviarFormulario('trabajo', datos, cv);
+    setIsSubmitting(false);
+
+    if (resultado.ok) {
       setSubmitStatus('success');
-      setFormData({
-        nombre: '',
-        apellido: '',
-        email: '',
-        telefono: '',
-        estudiosSecundarios: '',
-        carrera: '',
-        nivelEstudios: '',
-        experiencia: '',
-        disponibilidad: '',
-        sucursal: '',
-        area: '',
-        cv: null,
-      });
-      setTimeout(() => setSubmitStatus('idle'), 5000);
-    }, 1500);
+      setFormData({ nombre: '', apellido: '', email: '', telefono: '', estudiosSecundarios: '', carrera: '', nivelEstudios: '', experiencia: '', disponibilidad: '', sucursal: '', area: '', cv: null });
+      setTimeout(() => setSubmitStatus('idle'), 6000);
+    } else {
+      setSubmitStatus('error');
+      setErrorMsg(resultado.error ?? '');
+    }
   };
 
   return (
@@ -355,7 +351,15 @@ export default function TrabajaConNosotrosPage() {
                   <p className="text-gray-400 text-sm mt-1">Nos comunicaremos contigo pronto.</p>
                 </div>
               )}
-            </form>
+
+            {/* Error */}
+            {submitStatus === 'error' && (
+              <div role="alert" className="rounded-lg border border-red-400/40 bg-red-500/10 p-4 text-center">
+                <p className="font-medium text-red-300">No se pudo enviar</p>
+                <p className="mt-1 text-sm text-gray-400">{errorMsg}</p>
+              </div>
+            )}
+          </form>
           </div>
         </div>
       </section>

@@ -109,7 +109,7 @@ export default function HomePage() {
               <div className="flex items-start gap-4">
                 <MapPin className="mt-1 shrink-0 text-gray-400" size={20} />
                 <div>
-                  <p className="mb-1 font-medium">Salta · también Ducati</p>
+                  <p className="mb-1 font-medium">Salta</p>
                   <p className="text-sm text-gray-400">Av. Belgrano 1050</p>
                 </div>
               </div>

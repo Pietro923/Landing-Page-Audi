@@ -18,12 +18,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "UB Motors - Distribuidor Oficial Audi | Tucumán y Salta",
-  description: "UB Motors es el distribuidor oficial de Audi en el Norte Argentino. Concesionarios en Tucumán y Salta. También Ducati en Salta. Descubrí la gama Audi: A3, A5, A6, Q3, Q5, Q6 e-tron, Q7 y Q8.",
-  keywords: "UB Motors, Audi Tucumán, Audi Salta, concesionario Audi, distribuidor Audi, Audi Argentina, SUV, sedán, Sportback, Q6 e-tron, Ducati Salta",
+  description: "UB Motors es el distribuidor oficial de Audi en el Norte Argentino. Concesionarios en Tucumán y Salta. Descubrí la gama Audi: A3, A5, A6, Q3, Q5, Q6 e-tron, Q7 y Q8.",
+  keywords: "UB Motors, Audi Tucumán, Audi Salta, concesionario Audi, distribuidor Audi, Audi Argentina, SUV, sedán, Sportback, Q6 e-tron",
   authors: [{ name: "UB Motors" }],
   openGraph: {
     title: "UB Motors - Distribuidor Oficial Audi | Tucumán y Salta",
-    description: "Distribuidor oficial de Audi en el Norte Argentino. Concesionarios en Tucumán y Salta. También Ducati en Salta.",
+    description: "Distribuidor oficial de Audi en el Norte Argentino. Concesionarios en Tucumán y Salta.",
     url: "https://www.ubmotors.com.ar",
     siteName: "UB Motors",
     images: [

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import SucursalPage from '@/components/Concesionarios/SucursalPage';
-import { DUCATI_URL, SUCURSALES } from '@/data/sucursales';
+import { DUCATI_URL, MOSTRAR_DUCATI, SUCURSALES } from '@/data/sucursales';
 
 const sucursal = SUCURSALES.find((s) => s.slug === 'salta')!;
 
 export const metadata: Metadata = {
-  title: 'UB Motors Salta | Concesionario oficial Audi y Ducati',
-  description: `Concesionario oficial Audi en ${sucursal.direccion}, Salta. También motos Ducati. Venta de 0 km, service oficial y repuestos.`,
+  title: 'UB Motors Salta | Concesionario oficial Audi',
+  description: `Concesionario oficial Audi en ${sucursal.direccion}, Salta. Venta de 0 km, service oficial y repuestos.`,
 };
 
 function Ducati() {
@@ -40,5 +40,5 @@ function Ducati() {
 }
 
 export default function Salta() {
-  return <SucursalPage sucursal={sucursal} extra={<Ducati />} />;
+  return <SucursalPage sucursal={sucursal} extra={MOSTRAR_DUCATI ? <Ducati /> : undefined} />;
 }

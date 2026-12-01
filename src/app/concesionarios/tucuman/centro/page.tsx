@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { MapPin, Phone, Clock, Wrench, Car, Package } from 'lucide-react';
 
@@ -20,7 +21,7 @@ export default function TucumanCentro() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-4xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 UB Motors Tucumán
               </span>
               <div className="h-px w-20 bg-white mt-2" />
@@ -32,18 +33,18 @@ export default function TucumanCentro() {
               Tu concesionario oficial Audi en el corazón de San Miguel de Tucumán
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
+              <Link
                 href="/contacto"
-                className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-primary"
               >
                 Agendar cita
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/modelos"
-                className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-secondary"
               >
                 Ver modelos disponibles
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -103,7 +104,7 @@ export default function TucumanCentro() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Servicios
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -183,7 +184,7 @@ export default function TucumanCentro() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-block mb-6">
-                <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Showroom
                 </span>
                 <div className="h-px w-20 bg-white mt-2" />
@@ -201,12 +202,12 @@ export default function TucumanCentro() {
                 y estacionamiento para clientes. Nuestro equipo de asesores está listo 
                 para brindarte una experiencia de compra excepcional.
               </p>
-              <a
+              <Link
                 href="/contacto"
-                className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-primary"
               >
                 Visitanos hoy
-              </a>
+              </Link>
             </div>
             <div className="relative h-[500px] rounded-2xl overflow-hidden">
               {/* RECOMENDACIÓN: Showroom principal con varios Audi en exposición, iluminación profesional, diseño moderno */}
@@ -226,7 +227,7 @@ export default function TucumanCentro() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Ubicación
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -265,18 +266,18 @@ export default function TucumanCentro() {
             Estamos para ayudarte a encontrar tu Audi ideal.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
+            <Link
               href="/contacto"
-              className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+              className="btn btn-primary"
             >
               Contactar por WhatsApp
-            </a>
-            <a
+            </Link>
+            <Link
               href="/contacto"
-              className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+              className="btn btn-secondary"
             >
               Solicitar cotización
-            </a>
+            </Link>
           </div>
         </div>
       </section>

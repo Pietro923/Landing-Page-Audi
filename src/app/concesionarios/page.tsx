@@ -16,18 +16,6 @@ const concesionarios = [
     url: '/concesionarios/tucuman/centro',
   },
   {
-    id: 'tucuman-yerbabuena',
-    nombre: 'Audi Yerba Buena',
-    ciudad: 'Yerba Buena',
-    direccion: 'Av. Aconquija 1090',
-    provincia: 'Tucumán',
-    telefono: '(381) 425-9000',
-    email: 'yerbabuena@ubmotors.com.ar',
-    horario: 'Lun a Vie: 8:00 - 17:30',
-    imagen: '/Concesionarios/yb/entrada.jpg',
-    url: '/concesionarios/tucuman/yerba-buena',
-  },
-  {
     id: 'salta',
     nombre: 'Audi Salta',
     ciudad: 'Salta Capital',
@@ -60,7 +48,7 @@ export default function Concesionarios() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-4xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 UB Motors
               </span>
               <div className="h-px w-20 bg-white mt-2" />
@@ -70,7 +58,7 @@ export default function Concesionarios() {
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 max-w-3xl font-light leading-relaxed">
               Red de concesionarios oficiales Audi en el Norte Argentino. 
-              Tres ubicaciones estratégicas en Tucumán y Salta para brindarte la mejor experiencia premium.
+              Dos ubicaciones estratégicas en Tucumán y Salta para brindarte la mejor experiencia premium.
             </p>
           </div>
         </div>
@@ -80,7 +68,7 @@ export default function Concesionarios() {
       <section className="py-24 px-6 bg-[#101319]">
         <div className="max-w-screen-2xl mx-auto text-center">
           <div className="inline-block mb-6">
-            <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+            <span className="eyebrow">
               Sobre nosotros
             </span>
             <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -90,7 +78,7 @@ export default function Concesionarios() {
           </h2>
           <p className="text-gray-300 max-w-3xl mx-auto text-lg md:text-xl font-light leading-relaxed">
             Con más de 15 años de experiencia, somos el concesionario oficial Audi 
-            en Tucumán y Salta. Tres ubicaciones estratégicas para brindarte el mejor 
+            en Tucumán y Salta. Dos ubicaciones estratégicas para brindarte el mejor 
             servicio premium, asesoramiento experto y la gama completa de modelos Audi.
           </p>
         </div>
@@ -108,7 +96,7 @@ export default function Concesionarios() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {concesionarios.map((concesionario) => (
               <Link
                 key={concesionario.id}
@@ -119,7 +107,6 @@ export default function Concesionarios() {
                 <div className="relative h-64 bg-black/20 overflow-hidden">
                   {/* RECOMENDACIÓN DE IMÁGENES:
                       - Tucumán Centro: Vista exterior del concesionario o showroom con Audi en exposición
-                      - Yerba Buena: Vista moderna del concesionario o área de e-tron
                       - Salta: Vista exterior con Audi y mención visual de Ducati */}
                   <Image
                     src={concesionario.imagen}
@@ -151,7 +138,7 @@ export default function Concesionarios() {
                   </div>
 
                   <div className="flex items-center gap-2 text-white group-hover:text-gray-300 transition-colors">
-                    <span className="text-sm font-medium uppercase tracking-wider">Ver detalles</span>
+                    <span className="text-sm font-medium">Ver detalles</span>
                     <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />
                   </div>
                 </div>
@@ -166,7 +153,7 @@ export default function Concesionarios() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Servicios
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -237,7 +224,7 @@ export default function Concesionarios() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Ubicaciones
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -246,7 +233,7 @@ export default function Concesionarios() {
               Encontranos en el Mapa
             </h2>
             <p className="text-gray-400 text-lg font-light">
-              Tres ubicaciones estratégicas para estar más cerca tuyo
+              Dos ubicaciones estratégicas para estar más cerca tuyo
             </p>
           </div>
           <div className="bg-white/5 border border-white/10 h-[600px] rounded-2xl overflow-hidden">
@@ -278,13 +265,13 @@ export default function Concesionarios() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/contacto"
-              className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+              className="btn btn-primary"
             >
               Contactar por WhatsApp
             </Link>
             <Link
               href="/contacto"
-              className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+              className="btn btn-secondary"
             >
               Solicitar información
             </Link>

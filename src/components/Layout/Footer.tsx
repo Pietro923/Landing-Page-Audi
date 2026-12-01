@@ -1,22 +1,41 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Facebook, Linkedin, Instagram, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown, ChevronUp, Facebook, Instagram, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { PietroButton } from './p-popover';
+import { MODELOS } from '@/data/modelos';
 
 const footerCategories = [
-  { title: 'Modelos', links: ['Todos los modelos', 'Sportback', 'SUV', 'e-tron', 'Sedán', 'Coupé', 'Sport']},
-  { title: 'Servicios y Accesorios', links: ['Servicios al cliente', 'Asistencia Audi', 'Red de Servicio Oficial', 'Accesorios originales Audi', 'Consultas Recall', 'Eficiencia energética'] },
-  { title: 'Mundo Audi', links: ['Audi Lounge', 'Audi Driving Center'] },
-  { title: 'Innovación', links: ['E-movilidad', 'Tecnología', 'Audi Sport'] },
-  { title: 'Compañía', links: ['Ventas Corporativas', 'Contacto', 'Historia'] },
-  { title: 'Concesionarios', links: ['Nuestros servicios', 'Red de Concesionarios'] },
+  {
+    title: 'Modelos',
+    links: [
+      { label: 'Todos los modelos', href: '/modelos' },
+      ...MODELOS.map((m) => ({ label: m.titulo.replace('Nuevo ', ''), href: `/modelos/${m.slug}` })),
+    ],
+  },
+  {
+    title: 'Servicios',
+    links: [
+      { label: 'Postventa', href: '/post-venta' },
+      { label: 'Concesionarios', href: '/concesionarios' },
+      { label: 'Contacto', href: '/contacto' },
+    ],
+  },
+  {
+    title: 'UB Motors',
+    links: [
+      { label: 'Nosotros', href: '/nosotros' },
+      { label: 'Grupo Pueble', href: '/Grupo-Pueble' },
+      { label: 'Trabajá con nosotros', href: '/trabaja-con-nosotros' },
+      { label: 'Denuncias', href: '/denuncias' },
+    ],
+  },
 ];
 
 const socialLinks = [
   { Icon: Facebook, href: 'https://www.facebook.com/ubmotorstucuman', label: 'Facebook' },
   { Icon: Instagram, href: 'https://www.instagram.com/audiubmotors/', label: 'Instagram' },
-  { Icon: Linkedin, href: '#', label: 'LinkedIn' },
 ];
 
 const contactInfo = [
@@ -57,7 +76,7 @@ export default function Footer() {
             <p className="text-gray-400 text-lg font-light">Distribuidor oficial Audi en el Norte Argentino</p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mb-12">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-12">
             {/* Sucursal Tucumán Centro */}
             <div>
               <h4 className="text-xl font-light mb-5 text-white">Tucumán - Centro</h4>
@@ -67,30 +86,6 @@ export default function Footer() {
                   <div>
                     <p className="text-white font-light">Santiago del Estero 902</p>
                     <p className="font-light">Tucumán, Argentina</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Phone size={18} className="shrink-0 text-gray-500" />
-                  <a href="tel:03814976908" className="hover:text-white transition font-light">
-                    0381 497-6908
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Clock size={18} className="shrink-0 text-gray-500" />
-                  <p className="font-light">Lun - Vie: 08:00 a 17:30 hs</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Sucursal Tucumán Yerba Buena */}
-            <div>
-              <h4 className="text-xl font-light mb-5 text-white">Tucumán - Yerba Buena</h4>
-              <div className="space-y-4 text-gray-400">
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-1 shrink-0 text-gray-500" />
-                  <div>
-                    <p className="text-white font-light">Av. Aconquija 1090</p>
-                    <p className="font-light">Yerba Buena, Tucumán</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -156,20 +151,17 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16 pb-12 border-b border-gray-800">
           {/* Volver arriba */}
           <div>
-            <a href="#" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition">
-              volver arriba
+            <a href="#top" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition">
+              Volver arriba
               <ChevronUp size={20} />
             </a>
           </div>
 
           {/* Botón Trabaja con Nosotros */}
           <div>
-            <a 
-              href="/trabaja-con-nosotros" 
-              className="inline-block bg-white text-black px-8 py-3 font-medium hover:bg-gray-100 transition rounded-full uppercase tracking-wider text-sm"
-            >
-              Trabajá con Nosotros
-            </a>
+            <Link href="/trabaja-con-nosotros" className="btn btn-secondary">
+              Trabajá con nosotros
+            </Link>
           </div>
 
           {/* Redes sociales */}
@@ -190,7 +182,7 @@ export default function Footer() {
         </div>
 
         {/* Categorías */}
-        <div className="space-y-8 lg:space-y-0 lg:grid lg:grid-cols-6 lg:gap-8 mb-16">
+        <div className="space-y-8 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-8 mb-16">
           {footerCategories.map((cat, index) => (
             <div key={cat.title}>
               <button
@@ -202,10 +194,10 @@ export default function Footer() {
               </button>
               <ul className={`space-y-3 ${openSection === index || openSection === null ? 'block' : 'hidden'} lg:block`}>
                 {cat.links.map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-sm text-gray-400 hover:text-white transition font-light">
-                      {link}
-                    </a>
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm text-gray-400 hover:text-white transition font-light">
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

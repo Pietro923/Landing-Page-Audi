@@ -1,183 +1,99 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function Home() {
-  const [, setScrolled] = useState(false);
-  const [, setIsMobile] = useState(false);
+const slides = [
+  {
+    title: "Nuevo Audi Q5",
+    subtitle: "SUV y Sportback, ahora también SQ5",
+    link: "/modelos/q5",
+    imageDesktop: "/Hero/Q5-desktop.jpg",
+    imageMobile: "/Hero/Q5-mobile.jpg",
+  },
+  {
+    title: "Audi A5",
+    subtitle: "Sedán, Avant y los nuevos RS 5 híbridos",
+    link: "/modelos/a5",
+    imageDesktop: "/Hero/A5.jpg",
+    imageMobile: "/Hero/A5.jpg",
+  },
+];
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+// Hero a pantalla completa al estilo audi.com.ar: título abajo a la izquierda,
+// un único botón por slide y paginación discreta.
+export default function Hero() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
+    Autoplay({ delay: 6000, stopOnInteraction: true }),
+  ]);
+  const [selected, setSelected] = useState(0);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  // Embla Carousel config
-  const autoplay = Autoplay({ delay: 5000, stopOnInteraction: false });
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: "center" },
-    [autoplay]
-  );
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const scrollTo = (index: number) => emblaApi && emblaApi.scrollTo(index);
-  const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
-  const scrollNext = () => emblaApi && emblaApi.scrollNext();
-
-  useEffect(() => {
-    if (emblaApi) {
-      emblaApi.on("select", () => {
-        setSelectedIndex(emblaApi.selectedScrollSnap());
-      });
-    }
+  const onSelect = useCallback(() => {
+    if (emblaApi) setSelected(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
-  const slides = [
-    {
-      title: "Nuevo Audi Q5",
-      subtitle: "Incomparable",
-      link: "/modelos/Q5",
-      imageDesktop: "/Hero/Q5-desktop.jpg",
-      imageMobile: "/Hero/Q5-mobile.jpg",
-    },
-    {
-      title: "Audi A5",
-      subtitle: "Emociones intensas",
-      link: "/modelos/A5",
-      imageDesktop: "/Hero/A5.jpg",
-      imageMobile: "/Hero/A5.jpg",
-    },
-    
-  ];
-
-  const emblaStyles = `
-    .embla {
-      overflow: hidden;
-      width: 100%;
-      height: 100%;
-    }
-    .embla__container {
-      display: flex;
-      height: 100%;
-    }
-    .embla__slide {
-      flex: 0 0 100%;
-      min-width: 0;
-      position: relative;
-      height: 100%;
-    }
-  `;
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.on("select", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi, onSelect]);
 
   return (
-    <>
-      <style jsx global>{emblaStyles}</style>
-      
-      {/* HERO FULL SCREEN */}
-      <section className="relative h-screen overflow-hidden -mt-6">
-        <div className="embla" ref={emblaRef}>
-          <div className="embla__container z-30">
-            {slides.map((slide, index) => (
-              <div key={index} className="embla__slide">
-                <div className="absolute inset-0 hidden md:block">
-                  <Image
-                    src={slide.imageDesktop}
-                    alt={slide.title}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                    sizes="100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-                </div>
+    <section className="relative h-[100svh] overflow-hidden bg-black" aria-roledescription="carrusel">
+      <div className="h-full overflow-hidden" ref={emblaRef}>
+        <div className="flex h-full">
+          {slides.map((slide, index) => (
+            <div key={slide.title} className="relative h-full min-w-0 flex-[0_0_100%]">
+              <Image
+                src={slide.imageDesktop}
+                alt={slide.title}
+                fill
+                className="hidden object-cover md:block"
+                priority={index === 0}
+                sizes="100vw"
+              />
+              <Image
+                src={slide.imageMobile}
+                alt={slide.title}
+                fill
+                className="object-cover md:hidden"
+                priority={index === 0}
+                sizes="100vw"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/40" />
 
-                <div className="absolute inset-0 block md:hidden">
-                  <Image
-                    src={slide.imageMobile}
-                    alt={slide.title}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                    sizes="100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-                </div>
-
-                <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-6">
-                  <div className="text-center max-w-4xl">
-                    <h1 className="text-5xl md:text-6xl xl:text-7xl 2xl:text-8xl font-light mb-4 md:mb-6 tracking-tight">
-                      {slide.title}
-                    </h1>
-                    <p className="text-xl md:text-2xl xl:text-3xl 2xl:text-4xl font-light text-gray-200 mb-8 md:mb-12">
-                      {slide.subtitle}
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                      <Link
-                        href={slide.link}
-                        className="group inline-flex items-center"
-                      >
-                        <div className="bg-white text-[#05141F] font-medium text-sm md:text-base py-3.5 px-10 md:py-4 md:px-12 hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider">
-                          Descubrí todos los modelos {slide.title}
-                        </div>
-                      </Link>
-                      <Link
-                        href="/modelos"
-                        className="group inline-flex items-center border-2 border-white text-white font-medium text-sm md:text-base py-3.5 px-10 md:py-4 md:px-12 hover:bg-white hover:text-[#05141F] transition-all duration-300 uppercase tracking-wider"
-                      >
-                        Explorar modelos
-                      </Link>
-                    </div>
-                  </div>
+              <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col justify-end px-6 pb-24 text-white md:pb-28">
+                <h1 className="mb-3 text-5xl font-light tracking-tight md:text-7xl">{slide.title}</h1>
+                <p className="mb-8 text-lg text-gray-200 md:text-xl">{slide.subtitle}</p>
+                <div>
+                  <Link href={slide.link} className="btn btn-primary">
+                    Ver modelo
+                  </Link>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <button
-          onClick={scrollPrev}
-          className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-20 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full transition-all"
-          aria-label="Slide anterior"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <button
-          onClick={scrollNext}
-          className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-20 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full transition-all"
-          aria-label="Slide siguiente"
-        >
-          <ChevronRight size={24} />
-        </button>
-
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex gap-2">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => scrollTo(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                selectedIndex === index
-                  ? "bg-white"
-                  : "bg-white/50 hover:bg-white/80"
-              }`}
-              aria-label={`Ir al slide ${index + 1}`}
-            />
+            </div>
           ))}
         </div>
-      </section>
-         </>
+      </div>
+
+      <div className="absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 gap-2">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.title}
+            onClick={() => emblaApi?.scrollTo(index)}
+            className={`h-1 rounded-full transition-all duration-300 ${
+              selected === index ? "w-10 bg-white" : "w-5 bg-white/40 hover:bg-white/70"
+            }`}
+            aria-label={`Ver ${slide.title}`}
+            aria-current={selected === index}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

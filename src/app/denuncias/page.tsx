@@ -1,9 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import Image from 'next/image';
 import { AlertTriangle, Shield, Send, User, Mail, Phone, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 export default function DenunciasPage() {
   const [formData, setFormData] = useState({
@@ -59,7 +59,7 @@ export default function DenunciasPage() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-3xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Canal de denuncias
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -89,9 +89,9 @@ export default function DenunciasPage() {
                 para reportar incumplimientos de leyes o normativas internas</span>. Para casos de atención 
                 al cliente en relación a nuestros productos, servicios de mantenimiento o redes de 
                 concesionarios por favor utilizar los canales disponibles en nuestra sección de{' '}
-                <a href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+                <Link href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
                   contacto
-                </a>.
+                </Link>.
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function DenunciasPage() {
             <div>
               <div className="mb-12">
                 <div className="inline-block mb-6">
-                  <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                  <span className="eyebrow">
                     Información
                   </span>
                   <div className="h-px w-20 bg-white mt-2" />
@@ -209,7 +209,7 @@ export default function DenunciasPage() {
               <div className="bg-linear-to-br from-[#101319] to-[#1a1f2b] p-8 md:p-10 rounded-2xl border border-white/10 sticky top-24">
                 <div className="mb-8">
                   <div className="inline-block mb-4">
-                  <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                  <span className="eyebrow">
                     Formulario
                   </span>
                   <div className="h-px w-20 bg-white mt-2" />
@@ -333,10 +333,10 @@ export default function DenunciasPage() {
                   </div>
 
                   {/* Submit Button */}
-                  <Button
+                  <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#BB0A30] hover:bg-[#9a0828] text-white py-6 text-lg font-semibold disabled:opacity-50"
+                    className="btn btn-primary w-full py-4 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center justify-center gap-2">
@@ -349,7 +349,7 @@ export default function DenunciasPage() {
                         <Send className="w-5 h-5" />
                       </span>
                     )}
-                  </Button>
+                  </button>
 
                   {/* Success Message */}
                   {submitStatus === 'success' && (
@@ -379,13 +379,13 @@ export default function DenunciasPage() {
           <p className="text-gray-400 leading-relaxed">
             Si necesitás asistencia sobre productos, servicios o atención al cliente, 
             por favor visitá nuestra sección de{' '}
-            <a href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+            <Link href="/contacto" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
               contacto
-            </a>
+            </Link>
             {' '}o{' '}
-            <a href="/post-venta" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
+            <Link href="/post-venta" className="text-[#BB0A30] hover:text-[#9a0828] font-semibold underline">
               post-venta
-            </a>
+            </Link>
             .
           </p>
         </div>

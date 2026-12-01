@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Briefcase, Upload, Send } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 export default function TrabajaConNosotrosPage() {
   const [formData, setFormData] = useState({
@@ -79,7 +78,7 @@ export default function TrabajaConNosotrosPage() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-3xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Oportunidades
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -101,7 +100,7 @@ export default function TrabajaConNosotrosPage() {
           <div className="grid lg:grid-cols-2 gap-12 mb-16">
             <div>
               <div className="inline-block mb-6">
-                <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Sobre nosotros
                 </span>
                 <div className="h-px w-20 bg-white mt-2" />
@@ -131,7 +130,7 @@ export default function TrabajaConNosotrosPage() {
               </div>
               <div>
                 <div className="inline-block mb-4">
-                  <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                  <span className="eyebrow">
                     Formulario
                   </span>
                   <div className="h-px w-20 bg-white mt-2" />
@@ -284,7 +283,6 @@ export default function TrabajaConNosotrosPage() {
                   >
                     <option className="bg-black/90"value="">Seleccionar</option>
                     <option className="bg-black/90"value="tucuman-centro">Tucumán Centro</option>
-                    <option className="bg-black/90"value="yerba-buena">Yerba Buena</option>
                     <option className="bg-black/90"value="salta">Salta</option>
                     <option className="bg-black/90"value="cualquiera">Cualquiera</option>
                   </select>
@@ -336,10 +334,10 @@ export default function TrabajaConNosotrosPage() {
               </div>
 
               {/* Submit */}
-              <Button
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#BB0A30] hover:bg-[#9a0828] py-6 text-lg font-semibold"
+                className="btn btn-primary w-full py-4 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span className="flex items-center justify-center gap-2">
@@ -352,7 +350,7 @@ export default function TrabajaConNosotrosPage() {
                     <Send className="w-5 h-5" />
                   </span>
                 )}
-              </Button>
+              </button>
 
               {submitStatus === 'success' && (
                 <div className="bg-green-500/10 border border-green-500/50 rounded-lg p-4 text-center">

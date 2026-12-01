@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Award, Target, Eye, Heart, Shield, Users, TrendingUp, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 export default function NosotrosPage() {
   const valores = [
@@ -74,7 +73,7 @@ export default function NosotrosPage() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-3xl">
             <div className="inline-block mb-6">
-              <span className="text-sm  tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Sobre nosotros
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -89,12 +88,12 @@ export default function NosotrosPage() {
             </p>
             
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-[#BB0A30] hover:bg-[#9a0828] text-white cursor-pointer">
+              <Link href="/concesionarios" className="btn btn-primary">
                 Nuestros concesionarios
-              </Button>
-              <Button size="lg" variant="outline" className="border-white  text-black hover:bg-gray-200 cursor-pointer">
+              </Link>
+              <Link href="/contacto" className="btn btn-secondary">
                 Contactar
-              </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -106,7 +105,7 @@ export default function NosotrosPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-block mb-6">
-                <span className="text-sm  tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Nuestra filosofía
                 </span>
                 <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -264,7 +263,7 @@ export default function NosotrosPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm  tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Nuestros pilares
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -308,7 +307,7 @@ export default function NosotrosPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm  tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Reconocimientos
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -344,7 +343,7 @@ export default function NosotrosPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm  tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Dónde encontrarnos
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -354,12 +353,12 @@ export default function NosotrosPage() {
               Nuestros Concesionarios
             </h2>
             <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-              Tres ubicaciones estratégicas en el Norte Argentino para brindarte 
+              Dos ubicaciones estratégicas en el Norte Argentino para brindarte 
               la mejor experiencia Audi
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Tucumán Centro */}
             <Link 
               href="/concesionarios/tucuman/centro"
@@ -375,30 +374,6 @@ export default function NosotrosPage() {
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <h3 className="text-2xl font-light mb-2">Tucumán Centro</h3>
                 <p className="text-gray-300 text-sm mb-4">Santiago del Estero 902</p>
-                <span className="inline-flex items-center gap-2 text-[#BB0A30] ">
-                  Ver concesionario
-                  <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-
-            {/* Yerba Buena */}
-            <Link 
-              href="/concesionarios/tucuman/yerba-buena"
-              className="group relative overflow-hidden rounded-2xl aspect-3/4 bg-black"
-            >
-              <Image
-                src="/Concesionarios/yb/entrada.jpg"
-                alt="Yerba Buena"
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <h3 className="text-2xl  mb-2">Yerba Buena</h3>
-                <p className="text-gray-300 text-sm mb-4">Av. Aconquija 1090</p>
                 <span className="inline-flex items-center gap-2 text-[#BB0A30] ">
                   Ver concesionario
                   <svg className="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">

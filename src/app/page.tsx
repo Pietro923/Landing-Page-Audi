@@ -1,223 +1,158 @@
 import Hero from '@/components/Home/Hero';
-import ModelFilter from '@/components/Home/ModelFilter';
+import ModelExplorer from '@/components/Modelos/ModelExplorer';
+import ModelImage from '@/components/Modelos/ModelImage';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ChevronRight, MapPin } from 'lucide-react';
+import { formatUSD, getModelo, type Modelo } from '@/data/modelos';
 
 const tiles = [
-  {
-    title: 'Audi Lounge',
-    href: '/AudiLounge/',
-    image: '/Home/Conce.avif',
-  },
-  {
-    title: 'Fórmula 1 ®',
-    href: '/es/innovacion-audi/audi-sport/formula-1/',
-    image: '/Home/F1-home.avif',
-  },
-  {
-    title: 'E-movilidad',
-    href: '/es/innovacion-audi/e-movilidad/',
-    image: '/Home/Etron.avif',
-  },
- {
-    title: 'Vehículos en stock',
-    href: '/es/buscador-de-stock-nuevo/',
-    image: '/Home/Q8-home.avif',
-  },
-  {
-    title: 'Postventa',
-    href: '/es/servicios-accesorios/',
-    image: '/Home/PostVenta-home.avif',
-  },
-  {
-    title: 'Red de concesionarios',
-    href: '/concesionarios',
-    image: '/Home/entrega-llave-Home.avif',
-  },
+  { title: 'Todos los modelos', href: '/modelos', image: '/Home/Q8-home.avif' },
+  { title: 'Postventa', href: '/post-venta', image: '/Home/PostVenta-home.avif' },
+  { title: 'Concesionarios', href: '/concesionarios', image: '/Home/entrega-llave-Home.avif' },
 ];
+
+const destacados = [
+  { slug: 'a6', titulo: 'Nuevo Audi A6', texto: 'El sedán ejecutivo de Audi, renovado por completo. Más eficiente, más silencioso y con un interior totalmente digital.' },
+  { slug: 'q3', titulo: 'Audi Q3 | Diseñado para la vida', texto: 'El SUV compacto de Audi, en versión SUV y Sportback. Tecnología, confort y la calidad de siempre para el día a día.' },
+];
+
+function Destacado({ modelo, titulo, texto, invertido }: { modelo: Modelo; titulo: string; texto: string; invertido: boolean }) {
+  return (
+    <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+      <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_center,#2f3641_0%,#171b22_75%)] ${invertido ? 'md:order-2' : ''}`}>
+        <div className="absolute inset-8">
+          <ModelImage modelo={modelo} sizes="(max-width: 768px) 90vw, 45vw" />
+        </div>
+      </div>
+      <div>
+        <h2 className="mb-3 text-4xl font-light tracking-tight md:text-5xl">{titulo}</h2>
+        {modelo.precioDesde && <p className="mb-4 text-2xl">Desde {formatUSD(modelo.precioDesde)}</p>}
+        <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-300">{texto}</p>
+        <Link href={`/modelos/${modelo.slug}`} className="btn btn-primary">
+          Ver modelo
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
-    <main className="">
-      {/* Hero Section */}
+    <div className="bg-[#101319] text-white">
       <Hero />
-      <ModelFilter />
 
-      {/* Sección Destacada Audi A5 */}
-      <section className="py-24 px-6 text-white bg-[#0a0d11]">
-        <div className="max-w-screen-2xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      {/* Selector de modelos */}
+      <section className="mx-auto max-w-screen-2xl overflow-hidden px-6 py-20">
+        <h2 className="mb-8 text-4xl font-light tracking-tight md:text-5xl">Descubrí tu Audi</h2>
+        <ModelExplorer layout="carousel" />
+        <div className="mt-8">
+          <Link href="/modelos" className="btn btn-secondary">
+            Explorar modelos
+          </Link>
+        </div>
+      </section>
+
+      {/* Modelos destacados */}
+      <section className="px-6 py-16">
+        <div className="mx-auto max-w-screen-2xl space-y-24">
+          {destacados.map((d, i) => {
+            const modelo = getModelo(d.slug);
+            return modelo ? <Destacado key={d.slug} modelo={modelo} titulo={d.titulo} texto={d.texto} invertido={i % 2 === 1} /> : null;
+          })}
+        </div>
+      </section>
+
+      {/* Accesos */}
+      <section className="px-6 py-20">
+        <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-4 md:grid-cols-3">
+          {tiles.map((tile) => (
+            <Link key={tile.title} href={tile.href} className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-gray-900 md:aspect-square">
+              <Image
+                src={tile.image}
+                alt={tile.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-8 text-center">
+                <h3 className="mb-3 text-3xl font-light">{tile.title}</h3>
+                <span className="inline-flex items-center gap-1 border-b border-white/60 pb-0.5 text-sm">
+                  Ver más <ChevronRight size={14} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* UB Motors */}
+      <section className="px-6 py-24">
+        <div className="mx-auto grid max-w-screen-2xl items-center gap-16 md:grid-cols-2">
           <div>
-            <h2 className="text-5xl md:text-6xl font-light mb-4 tracking-tight">Audi A5</h2>
-            <h3 className="text-3xl md:text-4xl font-light mb-8 text-gray-200">Emociones intensas</h3>
-            <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">
-              Cuando lo que sientes no se puede explicar con palabras es que estás al volante del nuevo Audi A5. Potente, deportivo y con la tecnología más avanzada, siente la emoción de conducir sin límites.
+            <p className="eyebrow mb-4">UB Motors</p>
+            <h2 className="mb-6 text-4xl font-light tracking-tight md:text-5xl">
+              Concesionario oficial Audi en el Norte Argentino
+            </h2>
+            <p className="mb-8 text-lg leading-relaxed text-gray-300">
+              Con más de 15 años de experiencia, UB Motors es tu concesionario oficial Audi en Tucumán y Salta, con
+              la gama completa de modelos y el servicio que nos caracteriza.
             </p>
-            <Link
-              href="/modelos/A5"
-              className="inline-block bg-white text-[#05141F] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider"
-            >
-              Sedán
+            <div className="mb-10 space-y-4">
+              <div className="flex items-start gap-4">
+                <MapPin className="mt-1 shrink-0 text-gray-400" size={20} />
+                <div>
+                  <p className="mb-1 font-medium">Tucumán</p>
+                  <p className="text-sm text-gray-400">Santiago del Estero 902</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <MapPin className="mt-1 shrink-0 text-gray-400" size={20} />
+                <div>
+                  <p className="mb-1 font-medium">Salta · también Ducati</p>
+                  <p className="text-sm text-gray-400">Av. Belgrano 1050</p>
+                </div>
+              </div>
+            </div>
+            <Link href="/nosotros" className="btn btn-primary">
+              Conocé más sobre nosotros
             </Link>
           </div>
-          <div className="relative w-full h-125 md:h-150 overflow-hidden rounded-2xl">
-            <Image
-              src="/Hero/A5.avif"
-              alt="Audi A5"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Sección UB Motors - Distribuidor en el Norte */}
-      <section className="py-24 px-6 bg-[#0a0d11] text-white">
-        <div className="max-w-screen-2xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <div className="inline-block mb-6">
-                <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
-                  UB Motors
-                </span>
-                <div className="h-px w-20 bg-white mt-2" />
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { src: '/Concesionarios/centro/salon.JPG', alt: 'Salón de UB Motors en Tucumán' },
+              { src: '/Concesionarios/salta/exterior.jpg', alt: 'Frente de UB Motors Salta' },
+              { src: '/Concesionarios/salta/sala.jpg', alt: 'Sala de exposición de UB Motors Salta' },
+              { src: '/Concesionarios/centro/salon2.JPG', alt: 'Showroom de UB Motors en Tucumán' },
+            ].map((img, i) => (
+              <div key={img.src} className={`relative h-64 overflow-hidden rounded-2xl ${i % 2 === 1 ? 'mt-8' : ''}`}>
+                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
               </div>
-              <h2 className="text-5xl md:text-6xl font-light mb-6 tracking-tight">
-                Distribuidor Oficial Audi en el Norte Argentino
-              </h2>
-              <p className="text-xl text-gray-300 mb-8 leading-relaxed font-light">
-                Con más de 15 años de experiencia, UB Motors es tu concesionario oficial de Audi en Tucumán y Salta. 
-                Ofrecemos la gama completa de modelos Audi con el servicio y la excelencia que nos caracteriza.
-              </p>
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-4">
-                  <MapPin className="text-gray-400 mt-1 shrink-0" size={20} />
-                  <div>
-                    <p className="text-white font-medium mb-1">Tucumán - 2 Sucursales</p>
-                    <p className="text-gray-400 text-sm">Centro: Santiago del Estero 902</p>
-                    <p className="text-gray-400 text-sm">Yerba Buena: Av. Aconquija 1090</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <MapPin className="text-gray-400 mt-1 shrink-0" size={20} />
-                  <div>
-                    <p className="text-white font-medium mb-1">Salta - También Ducati</p>
-                    <p className="text-gray-400 text-sm">Av. Belgrano 1050</p>
-                  </div>
-                </div>
-              </div>
-              <Link
-                href="/nosotros"
-                className="inline-block bg-white text-[#05141F] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider"
-              >
-                Conocé más sobre nosotros
-              </Link>
-            </div>
-            <div className="relative">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="relative h-64 rounded-2xl overflow-hidden">
-                  <Image
-                    src="/Concesionarios/centro/salon.JPG"
-                    alt="UB Motors Tucumán Centro"
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="relative h-64 rounded-2xl overflow-hidden mt-8">
-                  <Image
-                    src="/Concesionarios/salta/exterior.jpg"
-                    alt="UB Motors Salta"
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="relative h-64 rounded-2xl overflow-hidden">
-                  <Image
-                    src="/Concesionarios/yb/entrada.jpg"
-                    alt="UB Motors Yerba Buena"
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="relative h-64 rounded-2xl overflow-hidden mt-8">
-                  <Image
-                    src="/Concesionarios/centro/salon2.JPG"
-                    alt="UB Motors Showroom"
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Grid de Servicios y Experiencias */}
-      <section className="py-24 px-6 bg-[#101319]">
-        <div className="max-w-screen-2xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tiles.map((tile) => (
-              <Link
-                key={tile.title}
-                href={tile.href}
-                className="group relative overflow-hidden rounded-2xl aspect-square bg-gray-900"
-              >
-                <Image
-                  src={tile.image}
-                  alt={tile.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                  <h3 className="text-2xl md:text-3xl font-light mb-4">{tile.title}</h3>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider group-hover:gap-4 transition-all">
-                    Ver más
-                    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* Video Audi A3 */}
-      <section className="relative w-full h-screen bg-black">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
+      <section className="relative h-[100svh] w-full bg-black">
+        <video autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover">
           <source src="/Videos/A3.mp4" type="video/mp4" />
         </video>
-        
-        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/30 to-transparent" />
-        
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-white px-6">
-          <h2 className="text-6xl md:text-7xl xl:text-8xl font-light mb-6 md:mb-10 tracking-tight">Audi A3</h2>
-          <p className="text-xl md:text-2xl text-gray-200 mb-10 font-light">Desde U$D 48.126</p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/modelos/A3"
-              className="bg-white text-[#05141F] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider"
-            >
-              Sedán
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+        <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col justify-end px-6 pb-24 text-white">
+          <h2 className="mb-3 text-5xl font-light tracking-tight md:text-7xl">Audi A3</h2>
+          <p className="mb-8 text-lg text-gray-200 md:text-xl">Sportback y Sedán, también en versiones S3 y RS 3</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/modelos/a3" className="btn btn-primary">
+              Ver modelo
             </Link>
-            <Link
-              href="/modelos/A3"
-              className="border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#05141F] transition-all duration-300 uppercase tracking-wider"
-            >
-              Sportback
+            <Link href="/contacto" className="btn btn-secondary">
+              Consultar
             </Link>
           </div>
-          <p className="mt-6 text-sm text-gray-400">Precio sin impuestos nacionales U$D 38.841</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { MapPin, Phone, Clock, Wrench, Car, Package, Trophy, Users } from 'lucide-react';
 
@@ -20,7 +21,7 @@ export default function Salta() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-4xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 UB Motors Salta
               </span>
               <div className="h-px w-20 bg-white mt-2" />
@@ -33,18 +34,18 @@ export default function Salta() {
               También Ducati disponible en nuestras instalaciones.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
+              <Link
                 href="/contacto"
-                className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-primary"
               >
                 Contactar ahora
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/modelos"
-                className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-secondary"
               >
                 Ver stock disponible
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -104,7 +105,7 @@ export default function Salta() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Sobre nosotros
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -175,7 +176,7 @@ export default function Salta() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Servicios
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -217,12 +218,12 @@ export default function Salta() {
                   <span>Gestión integral de documentación</span>
                 </li>
               </ul>
-              <a
+              <Link
                 href="/modelos"
-                className="block w-full bg-white text-[#101319] px-6 py-3 text-center font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full mt-6"
+                className="btn btn-primary w-full mt-6"
               >
                 Consultar modelos
-              </a>
+              </Link>
             </div>
 
             {/* Service */}
@@ -253,12 +254,12 @@ export default function Salta() {
                   <span>Garantía extendida opcional</span>
                 </li>
               </ul>
-              <a
+              <Link
                 href="/post-venta"
-                className="block w-full bg-white text-[#101319] px-6 py-3 text-center font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full mt-6"
+                className="btn btn-primary w-full mt-6"
               >
                 Agendar service
-              </a>
+              </Link>
             </div>
 
             {/* Repuestos */}
@@ -289,12 +290,12 @@ export default function Salta() {
                   <span>Envíos a todo el interior de Salta</span>
                 </li>
               </ul>
-              <a
+              <Link
                 href="/post-venta"
-                className="block w-full bg-white text-[#101319] px-6 py-3 text-center font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full mt-6"
+                className="btn btn-primary w-full mt-6"
               >
                 Consultar repuestos
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -315,7 +316,7 @@ export default function Salta() {
             </div>
             <div>
               <div className="inline-block mb-6">
-                <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Showroom
                 </span>
                 <div className="h-px w-20 bg-white mt-2" />
@@ -352,12 +353,12 @@ export default function Salta() {
                   </div>
                 </div>
               </div>
-              <a
+              <Link
                 href="/contacto"
-                className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-primary"
               >
                 Agendar visita al showroom
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -368,7 +369,7 @@ export default function Salta() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Instalaciones
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -429,7 +430,7 @@ export default function Salta() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Ubicación
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -470,19 +471,19 @@ export default function Salta() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="tel:3874315000"
-                className="inline-block bg-white text-[#101319] px-10 py-4 text-base font-medium hover:bg-gray-100 transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-primary"
               >
                 (387) 431-5000
               </a>
-              <a
+              <Link
                 href="/contacto"
-                className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-secondary"
               >
                 Escribinos por WhatsApp
-              </a>
+              </Link>
               <a
                 href="mailto:salta@ubmotors.com.ar"
-                className="inline-block border-2 border-white text-white px-10 py-4 text-base font-medium hover:bg-white hover:text-[#101319] transition-all duration-300 uppercase tracking-wider rounded-full"
+                className="btn btn-secondary"
               >
                 Enviar email
               </a>

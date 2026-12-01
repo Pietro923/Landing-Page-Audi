@@ -17,7 +17,6 @@ import {
   ChevronRight,
   MapPin
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 const servicios = [
   {
@@ -25,7 +24,7 @@ const servicios = [
     title: 'Agenda tu Service',
     description: 'Reservá tu turno online de forma rápida y sencilla. Elegí fecha, hora y tipo de servicio.',
     color: 'from-[#BB0A30] to-[#9a0828]',
-    link: '/agendar-turno',
+    link: '/contacto',
     cta: 'Solicitar turno'
   },
   {
@@ -33,15 +32,15 @@ const servicios = [
     title: 'Repuestos Originales',
     description: 'Garantía de calidad con repuestos certificados Audi. Stock permanente y entrega inmediata.',
     color: 'from-gray-700 to-gray-900',
-    link: '/repuestos',
-    cta: 'Ver catálogo'
+    link: '/contacto',
+    cta: 'Consultar repuestos'
   },
   {
     icon: Shield,
     title: 'Garantía Audi',
     description: 'Protección total para tu vehículo con la garantía oficial de fábrica y extensiones disponibles.',
     color: 'from-blue-600 to-blue-800',
-    link: '/garantia',
+    link: '#garantia',
     cta: 'Más información'
   },
   {
@@ -49,7 +48,7 @@ const servicios = [
     title: 'Accesorios Originales',
     description: 'Personalizá tu Audi con accesorios oficiales. Estilo, funcionalidad y calidad premium.',
     color: 'from-amber-600 to-amber-800',
-    link: '/accesorios',
+    link: '#accesorios',
     cta: 'Explorar accesorios'
   },
 ];
@@ -108,7 +107,7 @@ export default function PostVentaPage() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-3xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Post-Venta
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -124,12 +123,12 @@ export default function PostVentaPage() {
             </p>
             
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-[#BB0A30] hover:bg-[#9a0828] text-white">
+              <Link href="/contacto" className="btn btn-primary">
                 Agendar service
-              </Button>
-              <Button size="lg" variant="outline" className="text-black hover:bg-gray-200 cursor-pointer">
+              </Link>
+              <Link href="/contacto" className="btn btn-secondary">
                 Contactar asesor
-              </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -140,7 +139,7 @@ export default function PostVentaPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Nuestros servicios
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -175,13 +174,9 @@ export default function PostVentaPage() {
                       {servicio.description}
                     </p>
                     
-                    <Link href={servicio.link}>
-                      <Button 
-                        className="w-full bg-white/10 hover:bg-[#BB0A30] border border-white/20 hover:border-[#BB0A30] group/btn"
-                      >
-                        {servicio.cta}
-                        <ChevronRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
+                    <Link href={servicio.link} className="btn btn-secondary w-full">
+                      {servicio.cta}
+                      <ChevronRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -196,7 +191,7 @@ export default function PostVentaPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Por qué elegirnos
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -234,7 +229,7 @@ export default function PostVentaPage() {
       </section>
 
       {/* Accesorios Destacados */}
-      <section className="py-20 px-6 bg-[#0a0d11]">
+      <section id="accesorios" className="scroll-mt-24 py-20 px-6 bg-[#0a0d11]">
         <div className="max-w-screen-2xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* <div className="relative aspect-video rounded-2xl overflow-hidden">
@@ -248,7 +243,7 @@ export default function PostVentaPage() {
 
             <div>
               <div className="inline-block mb-6">
-                <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Personalización
                 </span>
                 <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -288,10 +283,8 @@ export default function PostVentaPage() {
                 </div>
               </div>
 
-              <Link href="/accesorios">
-                <Button size="lg" className="bg-[#BB0A30] hover:bg-[#9a0828]">
-                  Explorar catálogo de accesorios
-                </Button>
+              <Link href="/contacto" className="btn btn-primary">
+                Consultar por accesorios
               </Link>
             </div>
           </div>
@@ -299,12 +292,12 @@ export default function PostVentaPage() {
       </section>
 
       {/* Garantía */}
-      <section className="py-20 px-6 bg-[#101319]">
+      <section id="garantia" className="scroll-mt-24 py-20 px-6 bg-[#101319]">
         <div className="max-w-screen-2xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
               <div className="inline-block mb-6">
-                <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+                <span className="eyebrow">
                   Protección total
                 </span>
                 <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -342,10 +335,8 @@ export default function PostVentaPage() {
                 </ul>
               </div>
 
-              <Link href="/garantia">
-                <Button size="lg" variant="outline" className="text-black hover:bg-gray-200 cursor-pointer">
-                  Conocer más sobre garantía
-                </Button>
+              <Link href="/contacto" className="btn btn-primary">
+                Consultar sobre garantía
               </Link>
             </div>
 
@@ -366,7 +357,7 @@ export default function PostVentaPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Dónde encontrarnos
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2 mx-auto" />
@@ -376,7 +367,7 @@ export default function PostVentaPage() {
               Nuestros Talleres de Service
             </h2>
             <p className="text-gray-400 text-lg max-w-3xl mx-auto">
-              Tres ubicaciones con talleres equipados para atender tu Audi
+              Dos ubicaciones con talleres equipados para atender tu Audi
             </p>
           </div>
 
@@ -403,10 +394,8 @@ export default function PostVentaPage() {
                     <span>(381) 430-8201</span>
                   </div>
                 </div>
-                <Link href="/concesionarios/tucuman/centro">
-                  <Button className="w-full text-black hover:bg-gray-200 cursor-pointer" variant="outline">
-                    Ver taller
-                  </Button>
+                <Link href="/concesionarios/tucuman/centro" className="btn btn-secondary w-full">
+                  Ver taller
                 </Link>
               </div>
             </div>
@@ -433,10 +422,8 @@ export default function PostVentaPage() {
                     <span>(387) 431-5001</span>
                   </div>
                 </div>
-                <Link href="/concesionarios/salta">
-                  <Button className="w-full text-black hover:bg-gray-200 cursor-pointer" variant="outline">
-                    Ver taller
-                  </Button>
+                <Link href="/concesionarios/salta" className="btn btn-secondary w-full">
+                  Ver taller
                 </Link>
               </div>
             </div>

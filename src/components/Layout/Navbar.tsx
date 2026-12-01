@@ -6,6 +6,8 @@ import Image from "next/image";
 import { Menu, MapPin, ChevronDown, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import ModelImage from "@/components/Modelos/ModelImage";
+import { MODELOS } from "@/data/modelos";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,14 +27,14 @@ export default function Navbar() {
       <div className="hidden md:flex justify-between items-center bg-[#101319] px-5 py-2 md:px-10 lg:px-20 text-xs text-gray-300 z-60">
   <div className="flex gap-6">
     <Link href="/contacto" className="hover:text-white transition-colors duration-200">
-      CONTÁCTENOS
+      Contacto
     </Link>
   </div>
 
   <div className="relative group">
     <div className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors duration-200">
       <MapPin size={14} />
-      <span className="text-gray-400 group-hover:text-white">NUESTRAS SUCURSALES</span>
+      <span className="text-gray-400 group-hover:text-white">Nuestras sucursales</span>
       <ChevronDown size={12} className="transition-transform group-hover:rotate-180" />
     </div>
 
@@ -49,19 +51,6 @@ export default function Navbar() {
           <div>
             <p className="">Tucumán Centro</p>
             <p className="text-xs text-gray-400">Santiago del Estero 902</p>
-          </div>
-        </Link>
-
-        <Link
-          href="https://maps.app.goo.gl/D2NWdvHjD7kXUvLy5"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center px-5 py-3 hover:bg-white/10 transition-colors duration-200 text-sm"
-        >
-          <MapPin size={14} className="mr-2 shrink-0" />
-          <div>
-            <p className="">Tucumán Yerba Buena</p>
-            <p className="text-xs text-gray-400">Av. Aconquija 1090</p>
           </div>
         </Link>
 
@@ -184,33 +173,14 @@ function MegaMenuDropdown({ title, scrolled }: { title: string; scrolled: boolea
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const audiModels = [
-    { name: "A1", img: "/Vehiculos/A1.webp", link: "/modelos/A1", count: 1 },
-    { name: "A3", img: "/Vehiculos/A3.webp", link: "/modelos/A3", count: 6 },
-    { name: "A5", img: "/Vehiculos/A5.webp", link: "/modelos/A5", count: 1 },
-    { name: "A6", img: "/Vehiculos/A6.webp", link: "/modelos/A6", count: 2 },
-    { name: "Q2", img: "/Vehiculos/Q2.webp", link: "/modelos/Q2", count: 1 },
-    { name: "Q3", img: "/Vehiculos/Q3.webp", link: "/modelos/Q3", count: 3 },
-    { name: "Q5", img: "/Vehiculos/Q5.webp", link: "/modelos/Q5", count: 3 },
-    { name: "Q7", img: "/Vehiculos/Q7.webp", link: "/modelos/Q7", count: 1 },
-    { name: "Q8", img: "/Vehiculos/Q8.webp", link: "/modelos/Q8", count: 2 },
-  ];
-
   const vehicleCategories = [
-    { name: "Serie A", vehicles: audiModels.filter(m => m.name.startsWith("A")) },
-    { name: "Serie Q", vehicles: audiModels.filter(m => m.name.startsWith("Q")) },
+    { name: "Serie A", vehicles: MODELOS.filter(m => m.nombre.startsWith("A")) },
+    { name: "Serie Q", vehicles: MODELOS.filter(m => m.nombre.startsWith("Q")) },
   ];
 
   const filteredVehicles = selectedCategory === "all"
-    ? audiModels
+    ? MODELOS
     : vehicleCategories.find(cat => cat.name === selectedCategory)?.vehicles || [];
-
-  const generateWhatsAppLink = (vehicleName: string) => {
-    const message = encodeURIComponent(
-      `¡Hola! Estoy interesado en el Audi ${vehicleName}. ¿Podrían enviarme más información sobre versiones disponibles, precios y opciones de financiación? Gracias.`
-    );
-    return `https://wa.me/5491123456789?text=${message}`;
-  };
 
   const handleLinkClick = () => setIsOpen(false);
   const handleTitleClick = (e: React.MouseEvent) => {
@@ -303,37 +273,25 @@ function MegaMenuDropdown({ title, scrolled }: { title: string; scrolled: boolea
                   ))}
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8 pb-10 pt-8">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pb-10 pt-8">
                   {filteredVehicles.map((model) => (
-                    <div 
-                      key={model.name} 
-                      className="group text-center bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/30 hover:bg-white/10"
+                    <Link
+                      key={model.slug}
+                      href={`/modelos/${model.slug}`}
+                      onClick={handleLinkClick}
+                      className="card group p-6"
                     >
-                      <Link href={model.link} onClick={handleLinkClick}>
-                        <div className="aspect-4/3 relative overflow-hidden rounded-xl bg-black/20 mb-6">
-                          <Image
-                            src={model.img}
-                            alt={`Audi ${model.name}`}
-                            fill
-                            className="object-contain p-6"
-                          />
-                        </div>
-                        <h3 className="text-2xl  mb-2">{model.name}</h3>
-                        <p className="text-sm text-gray-400 mb-6">
-                          {model.count} {model.count === 1 ? "versión" : "versiones"} disponible{model.count > 1 ? "s" : ""}
-                        </p>
-                      </Link>
-                      <Link
-                        href={generateWhatsAppLink(model.name)}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={handleLinkClick}
-                      >
-                        <button className="w-full py-3.5 border border-white/30 rounded-full  text-white hover:bg-white hover:text-[#101319]">
-                          Consultar por WhatsApp
-                        </button>
-                      </Link>
-                    </div>
+                      <h3 className="text-2xl font-light">{model.nombre}</h3>
+                      <div className="relative my-4 h-32">
+                        <ModelImage
+                          modelo={model}
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <p className="text-sm text-gray-400">
+                        {model.versiones.length} {model.versiones.length === 1 ? "versión" : "versiones"}
+                      </p>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -377,7 +335,7 @@ function MobileMenu({ close }: { close: () => void }) {
       <div className="flex items-center justify-between p-6 border-b border-white/10">
         <Link href="/" onClick={close} className="flex items-center">
           <Image
-            src="/Logos/Audi.svg"
+            src="/Logos/audi.svg"
             alt="Audi"
             width={96}
             height={24}
@@ -405,12 +363,12 @@ function MobileMenu({ close }: { close: () => void }) {
           <Link
             href="/contacto"
             onClick={close}
-            className="flex items-center justify-center gap-3 text-white  mb-4"
+            className="btn btn-primary w-full mb-4"
           >
             <MapPin size={20} />
-            CONTÁCTENOS
+            Contacto
           </Link>
-          <p className="text-center text-sm text-gray-400">DE 08:00 A 17:30 - LUNES A VIERNES</p>
+          <p className="text-center text-sm text-gray-400">Lunes a viernes, de 08:00 a 17:30</p>
         </div>
       </div>
     </div>

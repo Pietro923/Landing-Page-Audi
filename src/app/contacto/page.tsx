@@ -113,7 +113,7 @@ export default function ContactoPage() {
         <div className="relative h-full max-w-screen-2xl mx-auto px-6 flex flex-col justify-center">
           <div className="max-w-3xl">
             <div className="inline-block mb-6">
-              <span className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Contacto
               </span>
               <div className="h-px w-20 bg-[#BB0A30] mt-2" />
@@ -138,7 +138,7 @@ export default function ContactoPage() {
             <div>
               <div className="mb-12">
                 <div className="inline-block mb-6">
-                  <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                  <span className="eyebrow">
                     Contacto
                   </span>
                   <div className="h-px w-20 bg-white mt-2" />
@@ -207,7 +207,7 @@ export default function ContactoPage() {
               <div className="bg-gradient-to-br from-[#101319] to-[#1a1f2b] p-8 md:p-10 rounded-2xl border border-white/10 sticky top-24">
                 <div className="mb-8">
                   <div className="inline-block mb-4">
-                    <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+                    <span className="eyebrow">
                       Formulario
                     </span>
                     <div className="h-px w-20 bg-white mt-2" />
@@ -331,10 +331,10 @@ export default function ContactoPage() {
                   </div>
 
                   {/* Submit Button */}
-                  <Button
+                  <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#BB0A30] hover:bg-[#9a0828] text-white py-6 text-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn btn-primary w-full py-4 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center justify-center gap-2">
@@ -347,7 +347,7 @@ export default function ContactoPage() {
                         <Send className="w-5 h-5" />
                       </span>
                     )}
-                  </Button>
+                  </button>
 
                   {/* Success Message */}
                   {submitStatus === 'success' && (
@@ -377,7 +377,7 @@ export default function ContactoPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-block mb-6">
-              <span className="text-sm font-medium tracking-widest text-gray-400 uppercase">
+              <span className="eyebrow">
                 Ubicación
               </span>
               <div className="h-px w-20 bg-white mt-2 mx-auto" />
@@ -410,33 +410,14 @@ export default function ContactoPage() {
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-light mb-4 tracking-tight">
-              Otras Ubicaciones
+              Sucursal Salta
             </h2>
             <p className="text-gray-400 font-light">
-              También podés visitarnos en nuestras otras sucursales
+              También podés visitarnos en Salta
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Yerba Buena */}
-            <div className="bg-white/5 p-8 rounded-xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300">
-              <h3 className="text-2xl font-light mb-4">Audi Yerba Buena</h3>
-              <div className="space-y-3 text-gray-400">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
-                  <span>Av. Aconquija 1090, Yerba Buena</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
-                  <span>(381) 425-9000</span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#BB0A30] shrink-0 mt-1" />
-                  <span>yerbabuena@ubmotors.com.ar</span>
-                </div>
-              </div>
-            </div>
-
+          <div className="max-w-xl mx-auto">
             {/* Salta */}
             <div className="bg-white/5 p-8 rounded-xl border border-white/10 hover:border-[#BB0A30]/50 transition-all duration-300">
               <h3 className="text-2xl font-light mb-4">Audi Salta</h3>

@@ -176,26 +176,3 @@ h3.font-light {
     @apply rounded-2xl border border-white/10 bg-[#191d24] transition-colors duration-300 hover:border-white/25;
   }
 }
-
-/* Carrusel de logos (Grupo Pueble): corre sin fin y se pausa con el mouse encima. */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-/* Si el sistema pide menos movimiento, queda quieto y se desliza a mano. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
-  .marquee-track {
-    animation: none;
-  }
-}

@@ -9,8 +9,6 @@ export interface Empresa {
   imagen: string;
   link: string;
   actual?: boolean;
-  /** El logo es claro y necesita fondo oscuro en las tarjetas blancas. */
-  logoClaro?: boolean;
   /** No se muestra en el sitio (p. ej. marca sin autorización de publicación). */
   oculta?: boolean;
 }
@@ -28,7 +26,6 @@ const TODAS: Empresa[] = [
   },
   {
     id: "semage-sitrak",
-    logoClaro: true,
     nombre: "Semage S.A. - Sitrak",
     descripcion: "Concesionario oficial Sitrak en Tucumán, camiones pesados con repuestos y postventa.",
     logo: "/GrupoPueble/logo/sitrak.png",
@@ -80,7 +77,7 @@ const TODAS: Empresa[] = [
     id: "pueble-sa-jcb",
     nombre: "Pueble S.A. - JCB",
     descripcion: "Maquinaria de construcción de primera línea y soluciones integrales para el sector de la construcción.",
-    logo: "/GrupoPueble/logo/jcb.webp",
+    logo: "/GrupoPueble/logo/jcb-blanco.png",
     imagen: "/GrupoPueble/vehiculo/jcb-construccion.webp",
     link: "https://www.instagram.com/jcbpueblesa/",
   },

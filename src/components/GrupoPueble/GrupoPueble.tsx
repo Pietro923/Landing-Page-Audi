@@ -45,7 +45,7 @@ function EmpresaOverlay({ empresa }: { empresa: Empresa }) {
         alt={`Logo ${empresa.nombre}`}
         width={120}
         height={48}
-        className="mb-3 h-10 w-auto rounded-md bg-white/10 object-contain p-2 backdrop-blur-sm md:h-12"
+        className="mb-3 h-10 w-auto object-contain brightness-0 invert md:h-12"
       />
       <h3 className="mb-1 text-2xl font-light text-white md:mb-2 md:text-3xl">{empresa.nombre}</h3>
       <p className="mb-4 line-clamp-2 max-w-sm text-sm text-white/80 md:text-base">{empresa.descripcion}</p>

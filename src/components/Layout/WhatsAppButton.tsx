@@ -176,13 +176,9 @@ export function WhatsAppButton() {
           {vista === "postventa" &&
             POSTVENTA.map((p) => (
               <Fila
-                key={p.sucursal}
-                href={
-                  p.whatsapp
-                    ? whatsappLink(p.whatsapp, "Hola, necesito consultar sobre el service de mi Audi.")
-                    : `tel:${p.tel}`
-                }
-                titulo={`Postventa ${p.sucursal}`}
+                key={p.whatsapp}
+                href={whatsappLink(p.whatsapp, `Hola ${p.nombre.split(" ")[0]}, quiero hacer una consulta de postventa.`)}
+                titulo={`${p.nombre} · ${p.rol}`}
                 detalle={p.telefono}
                 onClick={cerrar}
                 icono={<Phone className="size-4" />}
@@ -190,13 +186,25 @@ export function WhatsAppButton() {
             ))}
 
           {vista === "repuestos" && (
-            <Fila
-              href={`mailto:${EMAIL_REPUESTOS}`}
-              titulo="Escribir a repuestos"
-              detalle={EMAIL_REPUESTOS}
-              onClick={cerrar}
-              icono={<Mail className="size-4" />}
-            />
+            <>
+              {POSTVENTA.filter((p) => p.rol === "Repuestos").map((p) => (
+                <Fila
+                  key={p.whatsapp}
+                  href={whatsappLink(p.whatsapp, `Hola ${p.nombre.split(" ")[0]}, quiero consultar por un repuesto.`)}
+                  titulo={p.nombre}
+                  detalle={p.telefono}
+                  onClick={cerrar}
+                  icono={<MessageSquare className="size-4" />}
+                />
+              ))}
+              <Fila
+                href={`mailto:${EMAIL_REPUESTOS}`}
+                titulo="Escribir a repuestos"
+                detalle={EMAIL_REPUESTOS}
+                onClick={cerrar}
+                icono={<Mail className="size-4" />}
+              />
+            </>
           )}
         </div>
 

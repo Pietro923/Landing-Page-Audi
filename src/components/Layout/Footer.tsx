@@ -142,9 +142,15 @@ export default function Footer() {
               <p className="mb-1.5 text-base">Postventa</p>
               <ul className="space-y-1 text-sm text-gray-400">
                 {POSTVENTA.map((p) => (
-                  <li key={p.sucursal}>
-                    <a href={`tel:${p.tel}`} className="hover:text-white">
-                      {p.sucursal} <span className="tabular-nums text-gray-500">· {p.telefono}</span>
+                  <li key={p.whatsapp}>
+                    <a
+                      href={whatsappLink(p.whatsapp, `Hola ${p.nombre.split(' ')[0]}, quiero hacer una consulta de postventa.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white"
+                    >
+                      {p.nombre} <span className="text-gray-500">· {p.rol}</span>
+                      <span className="block tabular-nums text-gray-500">{p.telefono}</span>
                     </a>
                   </li>
                 ))}

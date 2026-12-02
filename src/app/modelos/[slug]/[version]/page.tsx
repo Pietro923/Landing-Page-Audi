@@ -130,7 +130,7 @@ export default async function VersionPage({ params }: { params: Params }) {
           <div className="mx-auto grid max-w-screen-xl grid-cols-2 gap-4 md:grid-cols-3">
             {detalle.galeria.map((f) => (
               <div key={f.src} className="relative aspect-square overflow-hidden rounded-2xl">
-                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
+                <Image src={f.src} alt={f.alt ?? `Audi ${v.nombre}`} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
               </div>
             ))}
           </div>
@@ -140,7 +140,7 @@ export default async function VersionPage({ params }: { params: Params }) {
       {detalle.colores && (
         <section id="colores" className="scroll-mt-32 px-6 pb-20">
           <h2 className="mb-8 text-center text-3xl font-light">Colores</h2>
-          <ColorPicker colores={detalle.colores} modelo={v.nombre} />
+          <ColorPicker key={v.nombre} colores={detalle.colores} modelo={v.nombre} />
         </section>
       )}
 

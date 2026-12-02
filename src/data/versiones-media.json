@@ -1,0 +1,1495 @@
+{
+  "a3/a3-sedan": {
+    "hero": "/img/modelos/a3-a3-sedan/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-9.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/a3-a3-sedan/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Gris Flecha Efecto Perla",
+        "hex": "#a5b2b9",
+        "foto": "/img/modelos/a3-a3-sedan/colores/gris-flecha-efecto-perla.webp"
+      },
+      {
+        "nombre": "Negro Brillante",
+        "hex": "#050505",
+        "foto": "/img/modelos/a3-a3-sedan/colores/negro-brillante.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a3-a3-sedan/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a3-a3-sedan/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/a3-a3-sedan/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a3-a3-sedan/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a3-a3-sedan/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Manhattan Metalizado",
+        "hex": "#2b3338",
+        "foto": "/img/modelos/a3-a3-sedan/colores/gris-manhattan-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/a3-a3-sedan/colores/verde-distrito-metalizado.webp"
+      }
+    ]
+  },
+  "a3/rs-3-sedan": {
+    "hero": "/img/modelos/a3-rs-3-sedan/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-9.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sedan/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Verde Kyalami",
+        "hex": "#68b130",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/verde-kyalami.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Kemora Metalizado",
+        "hex": "#637584",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/gris-kemora-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Amarillo Pitón Metalizado",
+        "hex": "#ebe005",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/amarillo-piton-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a3-rs-3-sedan/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a3/rs-3-sportback": {
+    "hero": "/img/modelos/a3-rs-3-sportback/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-9.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/a3-rs-3-sportback/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Verde Kyalami",
+        "hex": "#68b130",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/verde-kyalami.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Kemora Metalizado",
+        "hex": "#637584",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/gris-kemora-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Amarillo Pitón Metalizado",
+        "hex": "#ebe005",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/amarillo-piton-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a3-rs-3-sportback/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a3/s3-sportback": {
+    "hero": "/img/modelos/a3-s3-sportback/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-9.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/a3-s3-sportback/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a3-s3-sportback/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a3-s3-sportback/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/a3-s3-sportback/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a3-s3-sportback/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a3-s3-sportback/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a3-s3-sportback/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/a3-s3-sportback/colores/verde-distrito-metalizado.webp"
+      },
+      {
+        "nombre": "Amarillo Pitón Metalizado",
+        "hex": "#ebe005",
+        "foto": "/img/modelos/a3-s3-sportback/colores/amarillo-piton-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a3-s3-sportback/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a5/a5-sedan": {
+    "hero": "/img/modelos/a5-a5-sedan/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a5-a5-sedan/foto-7.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Plata Florete Metalizado",
+        "hex": "#c1c0c6",
+        "foto": "/img/modelos/a5-a5-sedan/colores/plata-florete-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Magnético",
+        "hex": "#424448",
+        "foto": "/img/modelos/a5-a5-sedan/colores/gris-magnetico.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a5-a5-sedan/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a5-a5-sedan/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a5-a5-sedan/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Firmamento Metalizado",
+        "hex": "#152440",
+        "foto": "/img/modelos/a5-a5-sedan/colores/azul-firmamento-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a5-a5-sedan/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Horizonte Metalizado",
+        "hex": "#6b7a87",
+        "foto": "/img/modelos/a5-a5-sedan/colores/azul-horizonte-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Meseta Metalizado",
+        "hex": "#898582",
+        "foto": "/img/modelos/a5-a5-sedan/colores/gris-meseta-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/a5-a5-sedan/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a5-a5-sedan/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a5/rs-5-avant": {
+    "hero": "/img/modelos/a5-rs-5-avant/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-avant/foto-8.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Magnético",
+        "hex": "#424448",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/gris-magnetico.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Bedford Metalizado",
+        "hex": "#777d6c",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/verde-bedford-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Meseta Metalizado",
+        "hex": "#898582",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/gris-meseta-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a5-rs-5-avant/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a5/rs-5-sedan": {
+    "hero": "/img/modelos/a5-rs-5-sedan/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/a5-rs-5-sedan/foto-9.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Magnético",
+        "hex": "#424448",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/gris-magnetico.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Bedford Metalizado",
+        "hex": "#777d6c",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/verde-bedford-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Meseta Metalizado",
+        "hex": "#898582",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/gris-meseta-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a5-rs-5-sedan/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a5/s5-avant": {
+    "hero": "/img/modelos/a5-s5-avant/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/a5-s5-avant/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a5-s5-avant/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Magnético",
+        "hex": "#424448",
+        "foto": "/img/modelos/a5-s5-avant/colores/gris-magnetico.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a5-s5-avant/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a5-s5-avant/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Firmamento Metalizado",
+        "hex": "#152440",
+        "foto": "/img/modelos/a5-s5-avant/colores/azul-firmamento-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a5-s5-avant/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Horizonte Metalizado",
+        "hex": "#6b7a87",
+        "foto": "/img/modelos/a5-s5-avant/colores/azul-horizonte-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/a5-s5-avant/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a5-s5-avant/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "a6/a6-sedan": {
+    "hero": "/img/modelos/a6-a6-sedan/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/a6-a6-sedan/foto-7.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/a6-a6-sedan/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/a6-a6-sedan/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/a6-a6-sedan/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Firmamento Metalizado",
+        "hex": "#152440",
+        "foto": "/img/modelos/a6-a6-sedan/colores/azul-firmamento-metalizado.webp"
+      },
+      {
+        "nombre": "Marrón Madeira Metalizado",
+        "hex": "#483b3c",
+        "foto": "/img/modelos/a6-a6-sedan/colores/marron-madeira-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/a6-a6-sedan/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#9a1116",
+        "foto": "/img/modelos/a6-a6-sedan/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Medianoche Metalizado",
+        "hex": "#0d1111",
+        "foto": "/img/modelos/a6-a6-sedan/colores/verde-medianoche-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/a6-a6-sedan/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q3/q3-sportback": {
+    "hero": "/img/modelos/q3-q3-sportback/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-sportback/foto-6.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Gris Flecha Efecto Perla",
+        "hex": "#a5b2b9",
+        "foto": "/img/modelos/q3-q3-sportback/colores/gris-flecha-efecto-perla.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q3-q3-sportback/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q3-q3-sportback/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q3-q3-sportback/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q3-q3-sportback/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/q3-q3-sportback/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Malpelo Metalizado",
+        "hex": "#085c70",
+        "foto": "/img/modelos/q3-q3-sportback/colores/azul-malpelo-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Salvia Metalizado",
+        "hex": "#5b736f",
+        "foto": "/img/modelos/q3-q3-sportback/colores/verde-salvia-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q3-q3-sportback/colores/gris-daytona-efecto-perla.webp"
+      },
+      {
+        "nombre": "Marrón Madeira Efecto Polar Mate",
+        "hex": "#3b3636",
+        "foto": "/img/modelos/q3-q3-sportback/colores/marron-madeira-efecto-polar-mate.webp"
+      }
+    ]
+  },
+  "q3/q3-suv": {
+    "galeria": [
+      {
+        "src": "/img/modelos/q3-q3-suv/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-suv/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-suv/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-suv/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q3-q3-suv/foto-5.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Gris Flecha Efecto Perla",
+        "hex": "#a5b2b9",
+        "foto": "/img/modelos/q3-q3-suv/colores/gris-flecha-efecto-perla.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q3-q3-suv/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q3-q3-suv/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q3-q3-suv/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q3-q3-suv/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Progresivo Metalizado",
+        "hex": "#e41523",
+        "foto": "/img/modelos/q3-q3-suv/colores/rojo-progresivo-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Malpelo Metalizado",
+        "hex": "#085c70",
+        "foto": "/img/modelos/q3-q3-suv/colores/azul-malpelo-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Salvia Metalizado",
+        "hex": "#5b736f",
+        "foto": "/img/modelos/q3-q3-suv/colores/verde-salvia-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q3-q3-suv/colores/gris-daytona-efecto-perla.webp"
+      },
+      {
+        "nombre": "Marrón Madeira Efecto Polar Mate",
+        "hex": "#3b3636",
+        "foto": "/img/modelos/q3-q3-suv/colores/marron-madeira-efecto-polar-mate.webp"
+      }
+    ]
+  },
+  "q5/q5-sportback": {
+    "hero": "/img/modelos/q5-q5-sportback/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q5-q5-sportback/foto-1.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Plata Florete Metalizado",
+        "hex": "#c1c0c6",
+        "foto": "/img/modelos/q5-q5-sportback/colores/plata-florete-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q5-q5-sportback/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q5-q5-sportback/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q5-q5-sportback/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q5-q5-sportback/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q5-q5-sportback/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ultra Metalizado",
+        "hex": "#0e269b",
+        "foto": "/img/modelos/q5-q5-sportback/colores/azul-ultra-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/q5-q5-sportback/colores/verde-distrito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Tambora Metalizado",
+        "hex": "#464a51",
+        "foto": "/img/modelos/q5-q5-sportback/colores/gris-tambora-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/q5-q5-sportback/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q5-q5-sportback/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q5/q5-suv": {
+    "hero": "/img/modelos/q5-q5-suv/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q5-q5-suv/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q5-q5-suv/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q5-q5-suv/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q5-q5-suv/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q5-q5-suv/foto-5.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Plata Florete Metalizado",
+        "hex": "#c1c0c6",
+        "foto": "/img/modelos/q5-q5-suv/colores/plata-florete-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q5-q5-suv/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q5-q5-suv/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q5-q5-suv/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q5-q5-suv/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q5-q5-suv/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ultra Metalizado",
+        "hex": "#0e269b",
+        "foto": "/img/modelos/q5-q5-suv/colores/azul-ultra-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/q5-q5-suv/colores/verde-distrito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Tambora Metalizado",
+        "hex": "#464a51",
+        "foto": "/img/modelos/q5-q5-suv/colores/gris-tambora-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/q5-q5-suv/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q5-q5-suv/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q5/sq5-sportback": {
+    "hero": "/img/modelos/q5-sq5-sportback/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-sportback/foto-6.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ultra Metalizado",
+        "hex": "#0e269b",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/azul-ultra-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/verde-distrito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Tambora Metalizado",
+        "hex": "#464a51",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/gris-tambora-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q5-sq5-sportback/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q5/sq5-suv": {
+    "hero": "/img/modelos/q5-sq5-suv/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/q5-sq5-suv/foto-8.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Rojo Granadina Metalizado",
+        "hex": "#8e0d11",
+        "foto": "/img/modelos/q5-sq5-suv/colores/rojo-granadina-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Arkona",
+        "hex": "#f6f6f6",
+        "foto": "/img/modelos/q5-sq5-suv/colores/blanco-arkona.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q5-sq5-suv/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Navarra Metalizado",
+        "hex": "#0a275a",
+        "foto": "/img/modelos/q5-sq5-suv/colores/azul-navarra-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q5-sq5-suv/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q5-sq5-suv/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ultra Metalizado",
+        "hex": "#0e269b",
+        "foto": "/img/modelos/q5-sq5-suv/colores/azul-ultra-metalizado.webp"
+      },
+      {
+        "nombre": "Verde Distrito Metalizado",
+        "hex": "#4d5941",
+        "foto": "/img/modelos/q5-sq5-suv/colores/verde-distrito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Tambora Metalizado",
+        "hex": "#464a51",
+        "foto": "/img/modelos/q5-sq5-suv/colores/gris-tambora-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q5-sq5-suv/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q6/q6-e-tron": {
+    "hero": "/img/modelos/q6-q6-e-tron/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-9.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-11.webp"
+      },
+      {
+        "src": "/img/modelos/q6-q6-e-tron/foto-12.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Magnético",
+        "hex": "#424448",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/gris-magnetico.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Plasma Metalizado",
+        "hex": "#36485d",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/azul-plasma-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Manhattan Metalizado",
+        "hex": "#2b3338",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/gris-manhattan-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q6-q6-e-tron/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q7/q7": {
+    "hero": "/img/modelos/q7-q7/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q7-q7/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-10.webp"
+      },
+      {
+        "src": "/img/modelos/q7-q7/foto-11.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Azul Waitomo Metalizado",
+        "hex": "#122035",
+        "foto": "/img/modelos/q7-q7/colores/azul-waitomo-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Carrara",
+        "hex": "#f1f0ef",
+        "foto": "/img/modelos/q7-q7/colores/blanco-carrara.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q7-q7/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q7-q7/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q7-q7/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/q7-q7/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Plata Satélite Metalizado",
+        "hex": "#d7dddf",
+        "foto": "/img/modelos/q7-q7/colores/plata-satelite-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Chili Metalizado",
+        "hex": "#d8163c",
+        "foto": "/img/modelos/q7-q7/colores/rojo-chili-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q7-q7/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q8/q8": {
+    "hero": "/img/modelos/q8-q8/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q8-q8/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-7.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/q8-q8/foto-9.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Plata Satélite Metalizado",
+        "hex": "#d7dddf",
+        "foto": "/img/modelos/q8-q8/colores/plata-satelite-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Carrara",
+        "hex": "#f1f0ef",
+        "foto": "/img/modelos/q8-q8/colores/blanco-carrara.webp"
+      },
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q8-q8/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q8-q8/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q8-q8/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Samurái Metalizado",
+        "hex": "#767678",
+        "foto": "/img/modelos/q8-q8/colores/gris-samurai-metalizado.webp"
+      },
+      {
+        "nombre": "Marrón Tamarindo Metalizado",
+        "hex": "#1a110b",
+        "foto": "/img/modelos/q8-q8/colores/marron-tamarindo-metalizado.webp"
+      },
+      {
+        "nombre": "Beige Vicuña Metalizado",
+        "hex": "#e7e6e3",
+        "foto": "/img/modelos/q8-q8/colores/beige-vicuna-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/q8-q8/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Waitomo Metalizado",
+        "hex": "#122035",
+        "foto": "/img/modelos/q8-q8/colores/azul-waitomo-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Chili Metalizado",
+        "hex": "#d8163c",
+        "foto": "/img/modelos/q8-q8/colores/rojo-chili-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q8-q8/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  },
+  "q8/rs-q8-performance": {
+    "hero": "/img/modelos/q8-rs-q8-performance/hero.webp",
+    "galeria": [
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-1.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-2.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-3.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-4.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-5.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-6.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-8.webp"
+      },
+      {
+        "src": "/img/modelos/q8-rs-q8-performance/foto-9.webp"
+      }
+    ],
+    "colores": [
+      {
+        "nombre": "Negro Mito Metalizado",
+        "hex": "#101010",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/negro-mito-metalizado.webp"
+      },
+      {
+        "nombre": "Blanco Carrara",
+        "hex": "#f1f0ef",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/blanco-carrara.webp"
+      },
+      {
+        "nombre": "Blanco Glaciar Metalizado",
+        "hex": "#e5e8eb",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/blanco-glaciar-metalizado.webp"
+      },
+      {
+        "nombre": "Dorado Sakhir Metalizado",
+        "hex": "#b6a17b",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/dorado-sakhir-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Ascari Metalizado",
+        "hex": "#073d6c",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/azul-ascari-metalizado.webp"
+      },
+      {
+        "nombre": "Azul Waitomo Metalizado",
+        "hex": "#122035",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/azul-waitomo-metalizado.webp"
+      },
+      {
+        "nombre": "Plata Satélite Metalizado",
+        "hex": "#d7dddf",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/plata-satelite-metalizado.webp"
+      },
+      {
+        "nombre": "Rojo Chili Metalizado",
+        "hex": "#d8163c",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/rojo-chili-metalizado.webp"
+      },
+      {
+        "nombre": "Gris Daytona Efecto Perla",
+        "hex": "#525558",
+        "foto": "/img/modelos/q8-rs-q8-performance/colores/gris-daytona-efecto-perla.webp"
+      }
+    ]
+  }
+}

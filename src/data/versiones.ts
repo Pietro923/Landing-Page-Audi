@@ -3,9 +3,11 @@
 // aparecen datos inventados ni imágenes rotas. Cargar únicamente datos verificados
 // en la ficha oficial.
 
+import media from './versiones-media.json';
+
 export interface Foto {
   src: string;
-  alt: string;
+  alt?: string;
 }
 
 export interface Color {
@@ -30,11 +32,8 @@ export interface DetalleVersion {
   fichaPdf?: string;
 }
 
-/** Clave: "<slug del modelo>/<slug de la versión>". */
-export const DETALLES: Record<string, DetalleVersion> = {
-  'a3/a3-sedan': {
-    hero: '/Modelos/A3/a3-Sedan.avif',
-  },
+// Textos y datos cargados a mano. Clave: "<slug del modelo>/<slug de la versión>".
+const MANUAL: Record<string, DetalleVersion> = {
   'a3/a3-sportback': {
     hero: '/img/modelos/a3-sportback/hero.webp',
     heroMovil: '/img/modelos/a3-sportback/movil.webp',
@@ -93,3 +92,11 @@ export const DETALLES: Record<string, DetalleVersion> = {
     ],
   },
 };
+
+// Fotos y colores (generados desde las páginas oficiales) viven en versiones-media.json.
+// Lo cargado a mano en MANUAL tiene prioridad. Falta S3 Sedán: la página de Audi
+// mostraba fotos del RS 3.
+const MEDIA = media as Record<string, DetalleVersion>;
+export const DETALLES: Record<string, DetalleVersion> = Object.fromEntries(
+  [...new Set([...Object.keys(MEDIA), ...Object.keys(MANUAL)])].map((k) => [k, { ...MEDIA[k], ...MANUAL[k] }]),
+);

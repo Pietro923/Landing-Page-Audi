@@ -29,8 +29,8 @@ export function PietroButton() {
         sideOffset={12}
         align="center"
       >
-        <p className="text-base">Pietro Bonacossa</p>
-        <p className="mb-4 text-sm text-gray-400">Full stack developer</p>
+        <p className="text-center text-base">Pietro Bonacossa</p>
+        <p className="mb-4 text-center text-sm text-gray-400">Full stack developer</p>
         <div className="grid grid-cols-2 gap-2">
           {socialLinks.map(({ name, icon: Icon, href }) => (
             <a

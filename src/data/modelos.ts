@@ -130,6 +130,16 @@ export const CARROCERIAS: Carroceria[] = ['Sportback', 'Sedán', 'Avant', 'SUV']
 
 export const TOTAL_VERSIONES = MODELOS.reduce((n, m) => n + m.versiones.length, 0);
 
+/** "RS Q8 Performance" -> "rs-q8-performance", "A3 Sedán" -> "a3-sedan". */
+export function slugVersion(nombre: string): string {
+  return nombre
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 export function getModelo(slug: string): Modelo | undefined {
   return MODELOS.find((m) => m.slug === slug.toLowerCase());
 }

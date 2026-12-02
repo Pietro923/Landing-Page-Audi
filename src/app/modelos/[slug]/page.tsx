@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from 'lucide-react';
 import ModelImage from '@/components/Modelos/ModelImage';
-import { MODELOS, getModelo } from '@/data/modelos';
+import { MODELOS, getModelo, slugVersion } from '@/data/modelos';
 
 export function generateStaticParams() {
   return MODELOS.map((m) => ({ slug: m.slug }));
@@ -74,17 +74,21 @@ export default async function ModeloPage({ params }: { params: Promise<{ slug: s
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {modelo.versiones.map((v) => (
-              <article key={v.nombre} className="card flex flex-col p-6">
+              <article key={v.nombre} className="card group relative flex flex-col items-center p-6 text-center">
                 <span className="mb-4 w-fit rounded-full border border-white/15 px-3 py-1 text-xs text-gray-300">
                   {v.motor}
                 </span>
-                <div className="relative mb-4 h-40">
+                <div className="relative mb-4 h-40 w-full">
                   <ModelImage modelo={modelo} />
                 </div>
                 <h3 className="text-2xl font-light">{v.nombre}</h3>
                 <p className="mb-6 text-sm text-gray-400">{v.carroceria}</p>
-                <Link href="/contacto" className="btn btn-secondary mt-auto w-full">
-                  Consultar por {v.nombre}
+                {/* El after:inset-0 hace clickeable toda la tarjeta */}
+                <Link
+                  href={`/modelos/${modelo.slug}/${slugVersion(v.nombre)}`}
+                  className="btn btn-secondary mt-auto after:absolute after:inset-0"
+                >
+                  Ver {v.nombre}
                 </Link>
               </article>
             ))}

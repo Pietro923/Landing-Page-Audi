@@ -65,7 +65,7 @@ export default function Footer() {
     <footer className="border-t border-white/[0.08] bg-[#0b0d11] text-white">
       <div className="mx-auto max-w-screen-xl px-6 py-16">
         {/* Marca + sucursales */}
-        <div className="grid gap-12 border-b border-white/[0.08] pb-12 lg:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="grid gap-12 border-b border-white/[0.08] pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" className="mb-5 inline-flex items-center gap-3">
               <Image src="/Logos/audi.svg" alt="Audi" width={80} height={28} className="h-8 w-20 object-cover brightness-0 invert" />
@@ -117,10 +117,8 @@ export default function Footer() {
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-sm text-gray-500">Contacto rápido</h3>
-            <div>
-              <p className="mb-1.5 text-base">Comerciales</p>
-              <ul className="space-y-1 text-sm text-gray-400">
+            <h3 className="text-sm text-gray-500">Comerciales</h3>
+            <ul className="space-y-3 text-sm text-gray-400">
                 {SUCURSALES.flatMap((s) =>
                   s.comerciales.map((c) => (
                     <li key={c.whatsapp}>
@@ -136,11 +134,12 @@ export default function Footer() {
                     </li>
                   )),
                 )}
-              </ul>
-            </div>
-            <div>
-              <p className="mb-1.5 text-base">Postventa</p>
-              <ul className="space-y-1 text-sm text-gray-400">
+            </ul>
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-sm text-gray-500">Postventa</h3>
+            <ul className="space-y-3 text-sm text-gray-400">
                 {POSTVENTA.map((p) => (
                   <li key={p.whatsapp}>
                     <a
@@ -154,8 +153,7 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
-              </ul>
-            </div>
+            </ul>
           </div>
         </div>
 

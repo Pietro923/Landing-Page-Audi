@@ -57,7 +57,10 @@ export default async function VersionPage({ params }: { params: Params }) {
       <section className="relative flex min-h-[85svh] items-end overflow-hidden">
         {hero ? (
           <>
-            <Image src={hero} alt={`Audi ${v.nombre}`} fill priority sizes="100vw" className="object-cover" />
+            <Image src={hero} alt={`Audi ${v.nombre}`} fill priority sizes="100vw" className={`object-cover ${detalle.heroMovil ? 'hidden md:block' : ''}`} />
+            {detalle.heroMovil && (
+              <Image src={detalle.heroMovil} alt={`Audi ${v.nombre}`} fill priority sizes="100vw" className="object-cover md:hidden" />
+            )}
             <div className="absolute inset-0 bg-linear-to-t from-[#101319] via-black/30 to-black/30" />
           </>
         ) : (
@@ -124,10 +127,10 @@ export default async function VersionPage({ params }: { params: Params }) {
       {detalle.galeria && (
         <section id="galeria" className="scroll-mt-32 px-6 pb-20">
           <h2 className="mb-8 text-center text-3xl font-light">Galería</h2>
-          <div className="mx-auto grid max-w-screen-xl gap-4 md:grid-cols-2">
+          <div className="mx-auto grid max-w-screen-xl grid-cols-2 gap-4 md:grid-cols-3">
             {detalle.galeria.map((f) => (
-              <div key={f.src} className="relative aspect-video overflow-hidden rounded-2xl">
-                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <div key={f.src} className="relative aspect-square overflow-hidden rounded-2xl">
+                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
               </div>
             ))}
           </div>

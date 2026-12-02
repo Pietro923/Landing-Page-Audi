@@ -174,7 +174,8 @@ export function WhatsAppButton() {
             ))}
 
           {vista === "postventa" &&
-            POSTVENTA.map((p) => (
+            // Repuestos tiene su propia categoría: acá van las citas de service.
+            POSTVENTA.filter((p) => p.rol !== "Repuestos").map((p) => (
               <Fila
                 key={p.whatsapp}
                 href={whatsappLink(p.whatsapp, `Hola ${p.nombre.split(" ")[0]}, quiero hacer una consulta de postventa.`)}

@@ -1,0 +1,563 @@
+{
+  "a3/a3-sedan": [
+    {
+      "grupo": "Motor",
+      "datos": [
+        [
+          "Motorización",
+          "1.4 TFSI"
+        ]
+      ]
+    },
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "250 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "8,4 s"
+        ],
+        [
+          "Velocidad máxima",
+          "224 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "Tiptronic (8)"
+        ],
+        [
+          "Tracción",
+          "Delantera"
+        ]
+      ]
+    }
+  ],
+  "a3/a3-sportback": [
+    {
+      "grupo": "Motor",
+      "datos": [
+        [
+          "Motorización",
+          "1.4 TFSI"
+        ]
+      ]
+    },
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "250 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "8,4 s"
+        ],
+        [
+          "Velocidad máxima",
+          "224 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "Tiptronic (8)"
+        ],
+        [
+          "Tracción",
+          "Delantera"
+        ]
+      ]
+    }
+  ],
+  "a3/rs-3-sedan": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "500 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "3,8 s"
+        ],
+        [
+          "Velocidad máxima",
+          "280 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "S tronic (7)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    }
+  ],
+  "a3/rs-3-sportback": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "500 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "3,8 s"
+        ],
+        [
+          "Velocidad máxima",
+          "280 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "S tronic (7)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    }
+  ],
+  "a3/s3-sedan": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "420 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "4,7 s"
+        ],
+        [
+          "Velocidad máxima",
+          "250 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "S tronic (7)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    }
+  ],
+  "a3/s3-sportback": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "420 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "4,7 s"
+        ],
+        [
+          "Velocidad máxima",
+          "250 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "S tronic (7)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    }
+  ],
+  "a5/a5-sedan": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "7,8 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "445 l"
+        ],
+        [
+          "Tanque de combustible",
+          "56 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "90 kg"
+        ]
+      ]
+    }
+  ],
+  "a5/rs-5-avant": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "3,6 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "361 l"
+        ],
+        [
+          "Tanque de combustible",
+          "48 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "90 kg"
+        ]
+      ]
+    }
+  ],
+  "a5/rs-5-sedan": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "3,6 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "331 l"
+        ],
+        [
+          "Tanque de combustible",
+          "48 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "90 kg"
+        ]
+      ]
+    }
+  ],
+  "a5/s5-avant": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "4,5 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "448 l"
+        ],
+        [
+          "Tanque de combustible",
+          "56 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "90 kg"
+        ]
+      ]
+    }
+  ],
+  "a6/a6-sedan": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "4,7 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "452 l"
+        ],
+        [
+          "Tanque de combustible",
+          "56 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "100 kg"
+        ]
+      ]
+    }
+  ],
+  "q6/q6-e-tron": [
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Aceleración de 0 a 100 km/h",
+          "6,7 s"
+        ]
+      ]
+    },
+    {
+      "grupo": "Batería",
+      "datos": [
+        [
+          "Capacidad bruta",
+          "100 kWh"
+        ],
+        [
+          "Capacidad neta",
+          "94,9 kWh"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl delantero",
+          "64 l"
+        ],
+        [
+          "Carga máxima en el techo",
+          "75 kg"
+        ]
+      ]
+    }
+  ],
+  "q7/q7": [
+    {
+      "grupo": "Motor",
+      "datos": [
+        [
+          "Motorización",
+          "55 TFSI S line quattro"
+        ]
+      ]
+    },
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "500 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "5,6 s"
+        ],
+        [
+          "Velocidad máxima",
+          "250 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "Tiptronic (8)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "780/1.908 l"
+        ],
+        [
+          "Tanque de combustible",
+          "85 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "100 kg"
+        ]
+      ]
+    }
+  ],
+  "q8/q8": [
+    {
+      "grupo": "Motor",
+      "datos": [
+        [
+          "Motorización",
+          "55 TFSI quattro"
+        ]
+      ]
+    },
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "600 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "5,6 s"
+        ],
+        [
+          "Velocidad máxima",
+          "250 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "Tiptronic (8)"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "604/1.751 l"
+        ],
+        [
+          "Tanque de combustible",
+          "85 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "100 kg"
+        ]
+      ]
+    }
+  ],
+  "q8/rs-q8-performance": [
+    {
+      "grupo": "Motor",
+      "datos": [
+        [
+          "Motorización",
+          "V8 4.0"
+        ]
+      ]
+    },
+    {
+      "grupo": "Rendimiento",
+      "datos": [
+        [
+          "Par máximo",
+          "850 Nm"
+        ],
+        [
+          "Aceleración de 0 a 100 km/h",
+          "3,6 s"
+        ],
+        [
+          "Velocidad máxima",
+          "280 km/h"
+        ]
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "datos": [
+        [
+          "Caja",
+          "Tiptronic 8"
+        ],
+        [
+          "Tracción",
+          "quattro"
+        ]
+      ]
+    },
+    {
+      "grupo": "Capacidades",
+      "datos": [
+        [
+          "Baúl",
+          "604/1.751 l"
+        ],
+        [
+          "Tanque de combustible",
+          "85 l aprox."
+        ],
+        [
+          "Carga máxima en el techo",
+          "100 kg"
+        ]
+      ]
+    }
+  ]
+}

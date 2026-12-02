@@ -170,7 +170,7 @@ export default async function VersionPage({ params }: { params: Params }) {
               </div>
             )}
             <p className="text-center text-xs text-gray-500">
-              Datos orientativos. El equipamiento puede variar según la versión; confirmalo con tu asesor.
+              Datos de audi.com.ar para la motorización base. Pueden variar según versión y equipamiento; confirmalos con tu asesor.
             </p>
           </div>
         </section>

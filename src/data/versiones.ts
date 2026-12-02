@@ -4,6 +4,7 @@
 // en la ficha oficial.
 
 import media from './versiones-media.json';
+import fichas from './versiones-ficha.json';
 
 export interface Foto {
   src: string;
@@ -69,25 +70,12 @@ const MANUAL: Record<string, DetalleVersion> = {
       {
         titulo: 'Espacio y versatilidad',
         foto: '/img/modelos/a3-sportback/int1.webp',
-        texto: 'Baúl de 380 litros, ampliable a 1.200 litros. El respaldo trasero se abate en proporción 40:20:40.',
+        texto: 'El respaldo trasero se abate en proporción 40:20:40 para sumar espacio de carga según lo que lleves.',
       },
       {
         titulo: 'Conducción',
         foto: '/img/modelos/a3-sportback/int2.webp',
         texto: 'Caja S tronic de doble embrague y Audi drive select para elegir el modo de manejo.',
-      },
-    ],
-    ficha: [
-      {
-        grupo: 'Capacidades',
-        datos: [
-          ['Baúl', '380 l'],
-          ['Baúl con asientos abatidos', '1.200 l'],
-        ],
-      },
-      {
-        grupo: 'Transmisión',
-        datos: [['Caja', 'S tronic de doble embrague']],
       },
     ],
   },
@@ -97,6 +85,11 @@ const MANUAL: Record<string, DetalleVersion> = {
 // Lo cargado a mano en MANUAL tiene prioridad. Falta S3 Sedán: la página de Audi
 // mostraba fotos del RS 3.
 const MEDIA = media as Record<string, DetalleVersion>;
+// Fichas tomadas de "Datos técnicos" del configurador de audi.com.ar (motor base de cada versión).
+const FICHAS = fichas as unknown as Record<string, DetalleVersion['ficha']>;
 export const DETALLES: Record<string, DetalleVersion> = Object.fromEntries(
-  [...new Set([...Object.keys(MEDIA), ...Object.keys(MANUAL)])].map((k) => [k, { ...MEDIA[k], ...MANUAL[k] }]),
+  [...new Set([...Object.keys(MEDIA), ...Object.keys(MANUAL), ...Object.keys(FICHAS)])].map((k) => [
+    k,
+    { ...MEDIA[k], ficha: FICHAS[k], ...MANUAL[k] },
+  ]),
 );

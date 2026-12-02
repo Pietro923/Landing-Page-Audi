@@ -20,7 +20,6 @@ const columnas = [
     titulo: 'Servicios',
     links: [
       { label: 'Postventa', href: '/post-venta' },
-      { label: 'Concesionarios', href: '/concesionarios' },
       { label: 'Contacto', href: '/contacto' },
     ],
   },

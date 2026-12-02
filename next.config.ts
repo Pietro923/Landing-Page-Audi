@@ -12,8 +12,10 @@ const nextConfig: NextConfig = {
         destination: "/modelos",
         permanent: true,
       })),
+      // La lista de concesionarios vive en Nosotros.
+      { source: "/concesionarios", destination: "/nosotros#concesionarios", permanent: true },
       { source: "/AudiLounge", destination: "/", permanent: true },
-      { source: "/concesionarios/tucuman/yerba-buena", destination: "/concesionarios", permanent: true },
+      { source: "/concesionarios/tucuman/yerba-buena", destination: "/nosotros#concesionarios", permanent: true },
       // URLs del sitio WordPress anterior.
       { source: "/todos-los-modelos-2", destination: "/modelos", permanent: true },
     ];

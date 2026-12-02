@@ -87,9 +87,9 @@ export default function NosotrosPage() {
             </p>
             
             <div className="flex flex-wrap gap-4">
-              <Link href="/concesionarios" className="btn btn-primary">
+              <a href="#concesionarios" className="btn btn-primary">
                 Nuestros concesionarios
-              </Link>
+              </a>
               <Link href="/contacto" className="btn btn-secondary">
                 Contactar
               </Link>
@@ -335,7 +335,7 @@ export default function NosotrosPage() {
       </section>
 
       {/* Nuestras Ubicaciones */}
-      <section className="py-20 px-6 bg-[#101319]">
+      <section id="concesionarios" className="scroll-mt-20 py-20 px-6 bg-[#101319]">
         <div className="max-w-screen-2xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-block mb-6">

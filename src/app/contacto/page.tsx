@@ -12,8 +12,7 @@ const contactInfo = [
     title: 'Dirección',
     items: [
       'Santiago del Estero 902',
-      'San Miguel de Tucumán',
-      'Tucumán, Argentina'
+      'San Miguel de Tucumán'
     ]
   },
   {
@@ -135,8 +134,8 @@ export default function ContactoPage() {
             
             {/* Información de contacto */}
             <div>
-              <div className="mb-12">
-                <div className="inline-block mb-6">
+              <div className="mb-8 text-center">
+                <div className="inline-block mb-4">
                   <span className="eyebrow">
                     Contacto
                   </span>
@@ -151,49 +150,37 @@ export default function ContactoPage() {
               </div>
 
               {/* Cards de información */}
-              <div className="space-y-6 mb-12">
-                {contactInfo.map((info, index) => {
+              <div className="mb-10 grid gap-3 sm:grid-cols-3">
+                {contactInfo.map((info) => {
                   const Icon = info.icon;
                   return (
-                    <div 
-                      key={index}
-                      className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-white/30 transition-colors duration-300"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div className="bg-[#5c6878]/20 p-3 rounded-lg shrink-0">
-                          <Icon className="w-6 h-6 text-gray-400" />
-                        </div>
-                        <div>
-                          <h3 className="font-light text-xl mb-2">{info.title}</h3>
-                          {info.items.map((item, idx) => (
-                            <p key={idx} className="text-gray-400">
-                              {item}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
+                    <div key={info.title} className="card flex flex-col items-center p-4 text-center">
+                      <Icon className="mb-2 size-5 text-gray-400" aria-hidden />
+                      <h3 className="mb-1 text-base font-normal">{info.title}</h3>
+                      {info.items.map((item) => (
+                        <p key={item} className="text-sm text-gray-400">
+                          {item}
+                        </p>
+                      ))}
                     </div>
                   );
                 })}
               </div>
 
               {/* Departamentos */}
-              <div>
-                <h3 className="text-2xl font-medium mb-6">Departamentos</h3>
-                <div className="space-y-4">
-                  {departamentos.map((dept, index) => (
-                    <div 
-                      key={index}
-                      className="bg-white/5 p-5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors duration-300"
-                    >
-                      <h4 className="font-medium text-lg mb-2">{dept.title}</h4>
-                      <a 
+              <div className="text-center">
+                <h3 className="mb-4 text-2xl font-light">Departamentos</h3>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {departamentos.map((dept) => (
+                    <div key={dept.title} className="card flex flex-col items-center p-4">
+                      <h4 className="mb-1 text-base font-normal">{dept.title}</h4>
+                      <a
                         href={`mailto:${dept.email}`}
-                        className="text-gray-400 hover:text-white transition-colors mb-2 inline-block"
+                        className="mb-1 max-w-full break-all text-sm text-gray-300 transition-colors hover:text-white"
                       >
                         {dept.email}
                       </a>
-                      <p className="text-gray-400 text-sm">{dept.description}</p>
+                      <p className="text-xs text-gray-500">{dept.description}</p>
                     </div>
                   ))}
                 </div>

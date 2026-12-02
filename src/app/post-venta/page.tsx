@@ -147,7 +147,7 @@ export default function PostVentaPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
             {servicios.map((servicio, index) => {
               const Icon = servicio.icon;
               return (
@@ -155,17 +155,15 @@ export default function PostVentaPage() {
                   key={index}
                   className="group relative overflow-hidden bg-white/5 rounded-2xl border border-white/10 hover:border-white/30 transition-colors duration-200"
                 >
-                  <div className="relative p-8">
-                    <div className="mb-6 flex size-12 items-center justify-center rounded-xl bg-white/[0.06] text-gray-300">
-                      <Icon className="size-5" />
-                    </div>
+                  <div className="relative flex h-full flex-col items-center p-8 text-center">
+                    <Icon className="mb-4 size-6 text-gray-400" />
                     
                     <h3 className="text-2xl font-light mb-4">{servicio.title}</h3>
                     <p className="text-gray-400 mb-6 leading-relaxed">
                       {servicio.description}
                     </p>
                     
-                    <Link href={servicio.link} className="btn btn-secondary w-full">
+                    <Link href={servicio.link} className="btn btn-secondary mt-auto">
                       {servicio.cta}
                       <ChevronRight className="w-4 h-4" />
                     </Link>
@@ -195,17 +193,15 @@ export default function PostVentaPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center gap-4">
             {beneficios.map((beneficio, index) => {
               const Icon = beneficio.icon;
               return (
                 <div 
                   key={index}
-                  className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/10 transition-colors duration-300"
+                  className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/5 p-6 text-center transition-colors duration-200 hover:border-white/30 hover:bg-white/10 sm:w-[calc(50%-0.5rem)] lg:w-[calc(20%-0.8rem)]"
                 >
-                  <div className="bg-[#5c6878]/20 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-gray-400" />
-                  </div>
+                  <Icon className="mb-4 size-6 text-gray-400" />
                   
                   <h3 className="text-lg font-light mb-2">{beneficio.title}</h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
@@ -382,7 +378,7 @@ export default function PostVentaPage() {
                   </div>
                 </div>
                 <Link href="/concesionarios/tucuman/centro" className="btn btn-secondary w-full">
-                  Ver taller
+                  Conocer concesionario
                 </Link>
               </div>
             </div>
@@ -410,7 +406,7 @@ export default function PostVentaPage() {
                   </div>
                 </div>
                 <Link href="/concesionarios/salta" className="btn btn-secondary w-full">
-                  Ver taller
+                  Conocer concesionario
                 </Link>
               </div>
             </div>

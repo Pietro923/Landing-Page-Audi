@@ -9,7 +9,7 @@ import { getModelo, type Modelo } from '@/data/modelos';
 const tiles = [
   { title: 'Todos los modelos', href: '/modelos', image: '/Home/Q8-home.avif' },
   { title: 'Postventa', href: '/post-venta', image: '/Home/PostVenta-home.avif' },
-  { title: 'Concesionarios', href: '/concesionarios', image: '/Home/entrega-llave-Home.avif' },
+  { title: 'Concesionarios', href: '/nosotros#concesionarios', image: '/Home/entrega-llave-Home.avif' },
 ];
 
 const destacados = [
@@ -25,7 +25,7 @@ function Destacado({ modelo, titulo, texto, invertido }: { modelo: Modelo; titul
           <ModelImage modelo={modelo} sizes="(max-width: 768px) 90vw, 45vw" />
         </div>
       </div>
-      <div>
+      <div className="flex flex-col items-center text-center">
         <h2 className="mb-3 text-4xl font-light tracking-tight md:text-5xl">{titulo}</h2>
         <p className="mb-8 max-w-xl text-lg leading-relaxed text-gray-300">{texto}</p>
         <Link href={`/modelos/${modelo.slug}`} className="btn btn-primary">
@@ -45,7 +45,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-screen-2xl overflow-hidden px-6 py-20">
         <h2 className="mb-8 text-4xl font-light tracking-tight md:text-5xl">Descubrí tu Audi</h2>
         <ModelExplorer layout="carousel" />
-        <div className="mt-8">
+        <div className="mt-8 flex justify-center">
           <Link href="/modelos" className="btn btn-secondary">
             Explorar modelos
           </Link>
@@ -139,10 +139,10 @@ export default function HomePage() {
           <source src="/Videos/A3.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
-        <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col justify-end px-6 pb-24 text-white">
+        <div className="relative z-10 mx-auto flex h-full max-w-screen-2xl flex-col items-center justify-end px-6 pb-24 text-center text-white">
           <h2 className="mb-3 text-5xl font-light tracking-tight md:text-6xl">Audi A3</h2>
           <p className="mb-8 text-lg text-gray-200 md:text-xl">Sportback y Sedán, también en versiones S3 y RS 3</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <Link href="/modelos/a3" className="btn btn-primary">
               Ver modelo
             </Link>
